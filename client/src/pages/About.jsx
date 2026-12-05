@@ -1,7 +1,25 @@
+import { useEffect, useState } from "react";
+
+import whoare from "../assets/images/whoare.png";
+import whoare1 from "../assets/images/whoare1.png";
+import whoare2 from "../assets/images/whoare2.png";
+import whoare3 from "../assets/images/whoare3.png";
 
 import { FaCheckCircle, FaRocket, FaUsers, FaLightbulb } from "react-icons/fa";
 
 const About = () => {
+  const images = [whoare, whoare1, whoare2, whoare3];
+
+const [currentImage, setCurrentImage] = useState(0);
+
+useEffect(() => {
+  const interval = setInterval(() => {
+    setCurrentImage((prev) => (prev + 1) % images.length);
+  }, 3500);
+
+  return () => clearInterval(interval);
+}, []);
+
   return (
       <main>
 
@@ -34,14 +52,41 @@ const About = () => {
         <section className="py-24">
           <div className="mx-auto grid max-w-7xl gap-16 px-6 lg:grid-cols-2 lg:items-center">
 
-            {/* Image */}
-            <div>
-              <img
-                src="https://placehold.co/700x500"
-                alt="IK Tech Digital And Business Solutions"
-                className="w-full rounded-3xl shadow-xl"
-              />
-            </div>
+           
+{/* Image Slideshow */}
+<div className="relative aspect-[7/5] w-full overflow-hidden rounded-3xl shadow-xl">
+
+  {images.map((image, index) => (
+    <img
+      key={index}
+      src={image}
+      alt={`IK Tech Digital Solutions - ${index + 1}`}
+      className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
+        currentImage === index
+          ? "opacity-100"
+          : "opacity-0"
+      }`}
+    />
+  ))}
+
+  {/* Image Indicators */}
+  <div className="absolute bottom-5 left-0 right-0 flex justify-center gap-2">
+    {images.map((_, index) => (
+      <button
+        key={index}
+        onClick={() => setCurrentImage(index)}
+        aria-label={`Show image ${index + 1}`}
+        className={`h-2.5 rounded-full transition-all duration-300 ${
+          currentImage === index
+            ? "w-8 bg-[#F47A20]"
+            : "w-2.5 bg-white/70"
+        }`}
+      />
+    ))}
+  </div>
+
+</div>
+
 
             {/* Content */}
             <div>

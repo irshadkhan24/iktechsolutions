@@ -9,9 +9,9 @@ import aboutImage3 from "../../assets/images/aboutus2.png";
 const images = [aboutImage1, aboutImage2, aboutImage3];
 
 const AboutPreview = () => {
-  
+
   const [currentImage, setCurrentImage] = useState(0);
-  
+
   const features = [
     "MERN Stack Development",
     "UI / UX Design",
@@ -19,13 +19,13 @@ const AboutPreview = () => {
     "Website Maintenance",
   ];
 
-    useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentImage((prev) => (prev + 1) % images.length);
-    }, 3500);
+useEffect(() => {
+  const interval = setInterval(() => {
+    setCurrentImage((prev) => (prev + 1) % images.length);
+  }, 4000);
 
-    return () => clearInterval(interval);
-  }, []);
+  return () => clearInterval(interval);
+}, []);
 
   return (
     <section className="relative overflow-hidden bg-slate-50 py-24">
@@ -50,24 +50,29 @@ const AboutPreview = () => {
 
             <div className="absolute -bottom-4 -right-4 h-28 w-28 rounded-br-3xl border-b-4 border-r-4 border-blue-600"></div>
 
-            {/* Main Image */}
+
+            {/* Main Image Slider */}
 
             <div className="relative overflow-hidden rounded-3xl border-4 border-white shadow-2xl">
 
-         <img
-  src={images[currentImage]}
-  alt="IK Tech Web Agency - Digital Solutions"
-  className="h-full min-h-[350px] w-full object-cover transition-opacity duration-700"
-/>
+              {/* Images with Smooth Fade Effect */}
+              <div className="relative aspect-[4/3] w-full">
+                {images.map((image, index) => (
+                  <img
+                    key={index}
+                    src={image}
+                    alt={`IK Tech Web Agency - Digital Solutions ${index + 1}`}
+                    className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out ${currentImage === index ? "opacity-100" : "opacity-0"
+                      }`}
+                  />
+                ))}
+              </div>
 
               {/* Image Overlay */}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-blue-950/70 via-transparent to-transparent"></div>
 
-              <div className="absolute inset-0 bg-gradient-to-t from-blue-950/50 via-transparent to-transparent"></div>
-
-              {/* Image Bottom Text */}
-
-                {/* Bottom Text */}
-              <div className="absolute bottom-0 left-0 right-0 p-7 pointer-events-none">
+              {/* Bottom Text */}
+              <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-10 p-7">
                 <p className="text-sm font-semibold uppercase tracking-widest text-orange-400">
                   IK Tech
                 </p>
@@ -77,21 +82,21 @@ const AboutPreview = () => {
                 </h3>
               </div>
 
-               {/* Slider Indicators */}
-              <div className="absolute bottom-5 right-6 z-10 flex gap-2">
+              {/* Slider Indicators */}
+              <div className="absolute bottom-5 right-6 z-20 flex gap-2">
                 {images.map((_, index) => (
                   <button
                     key={index}
                     onClick={() => setCurrentImage(index)}
                     aria-label={`Show image ${index + 1}`}
-                    className={`h-2.5 rounded-full transition-all duration-300 ${
-                      currentImage === index
-                        ? "w-7 bg-orange-500"
-                        : "w-2.5 bg-white/80"
-                    }`}
+                    className={`h-2.5 rounded-full transition-all duration-500 ${currentImage === index
+                        ? "w-8 bg-orange-500"
+                        : "w-2.5 bg-white/80 hover:bg-white"
+                      }`}
                   />
                 ))}
               </div>
+
 
             </div>
 
