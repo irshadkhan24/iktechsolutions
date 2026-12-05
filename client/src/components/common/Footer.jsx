@@ -148,29 +148,43 @@ const Footer = () => {
             </h3>
 
             <ul className="mt-5 space-y-3">
-              <li className="text-sm text-slate-400">
-                Website Development
+
+              <li>
+                <Link
+                  to="/services/web-development-data-solutions"
+                  className="text-sm text-slate-400 transition hover:text-orange-500"
+                >
+                  Web Development & Data Analytics
+                </Link>
               </li>
 
-              <li className="text-sm text-slate-400">
-                MERN Stack Development
+              <li>
+                <Link
+                  to="/services/e-commerce-development"
+                  className="text-sm text-slate-400 transition hover:text-orange-500"
+                >
+                  E-Commerce Development
+                </Link>
               </li>
 
-              <li className="text-sm text-slate-400">
-                Custom Web Applications
+              <li>
+                <Link
+                  to="/services/ui-ux-design"
+                  className="text-sm text-slate-400 transition hover:text-orange-500"
+                >
+                  UI/UX Design
+                </Link>
               </li>
 
-              <li className="text-sm text-slate-400">
-                E-Commerce Development
+              <li>
+                <Link
+                  to="/services/seo-digital-marketing"
+                  className="text-sm text-slate-400 transition hover:text-orange-500"
+                >
+                  SEO & Digital Marketing
+                </Link>
               </li>
 
-              <li className="text-sm text-slate-400">
-                UI / UX Design
-              </li>
-
-              <li className="text-sm text-slate-400">
-                SEO Optimization
-              </li>
             </ul>
           </div>
 

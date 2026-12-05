@@ -69,9 +69,9 @@ const Hero = () => {
 
   return (
     <section className="bg-slate-50 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 py-20">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 py-12 sm:py-20">
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="grid min-w-0 grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-12">
 
           {/* LEFT SECTION */}
 
@@ -104,7 +104,7 @@ const Hero = () => {
 
             {/* Main Heading */}
 
-            <h1 className="text-5xl lg:text-7xl font-black mt-8 leading-tight text-slate-900">
+            <h1 className="mt-8 break-words text-4xl font-black leading-tight text-slate-900 sm:text-5xl lg:text-7xl">
 
               We Build
 
@@ -132,11 +132,11 @@ const Hero = () => {
 
             {/* Buttons */}
 
-            <div className="flex flex-wrap gap-5 mt-10">
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:gap-5">
 
               <Link
                 to="/contact"
-                className="bg-blue-600 text-white px-7 py-4 rounded-xl flex items-center gap-2 font-semibold shadow-lg shadow-blue-200 hover:bg-orange-500 hover:shadow-orange-200 transition-all duration-300"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-4 font-semibold text-white shadow-lg shadow-blue-200 transition-all duration-300 hover:bg-orange-500 hover:shadow-orange-200 sm:w-auto sm:px-7"
               >
                 Get Free Quote
                 <FaArrowRight />
@@ -144,7 +144,7 @@ const Hero = () => {
 
               <Link
                 to="/portfolio"
-                className="border-2 border-orange-400 text-slate-800 px-7 py-4 rounded-xl font-semibold hover:bg-orange-500 hover:text-white hover:border-orange-500 transition-all duration-300"
+               className="w-full rounded-xl border-2 border-orange-400 px-5 py-4 text-center font-semibold text-slate-800 transition-all duration-300 hover:border-orange-500 hover:bg-orange-500 hover:text-white sm:w-auto sm:px-7"
               >
                 View Portfolio
               </Link>

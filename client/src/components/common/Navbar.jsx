@@ -17,28 +17,27 @@ const Navbar = () => {
   };
 
   const navLinkClass = ({ isActive }) =>
-    `relative py-2 font-medium transition duration-300 ${
-      isActive
-        ? "text-blue-600"
-        : "text-gray-700 hover:text-blue-600"
+    `relative py-2 font-medium transition duration-300 ${isActive
+      ? "text-blue-600"
+      : "text-gray-700 hover:text-blue-600"
     }`;
 
   return (
     <header className="sticky top-0 z-50 border-b border-gray-100 bg-white/95 shadow-sm backdrop-blur">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8">
 
-{/* ================= COMPANY LOGO ================= */}
-<NavLink
-  to="/"
-  onClick={closeMobileMenu}
-  className="flex shrink-0 items-center"
->
-  <img
-    src="/images/iktech1.png"
-    alt="IK Tech Digital and Business Solutions"
-    className="h-[76px] w-[250px] object-contain object-left"
-  />
-</NavLink>
+        {/* ================= COMPANY LOGO ================= */}
+        <NavLink
+          to="/"
+          onClick={closeMobileMenu}
+          className="flex shrink-0 items-center"
+        >
+          <img
+            src="/images/iktech1.png"
+            alt="IK Tech Digital and Business Solutions"
+            className="h-[76px] w-[250px] object-contain object-left"
+          />
+        </NavLink>
 
         {/* ================= DESKTOP NAVBAR ================= */}
         <nav className="hidden lg:block">
@@ -70,10 +69,9 @@ const Navbar = () => {
               <NavLink
                 to="/services"
                 className={({ isActive }) =>
-                  `flex items-center gap-1 py-2 font-medium transition duration-300 ${
-                    isActive
-                      ? "text-blue-600"
-                      : "text-gray-700 hover:text-blue-600"
+                  `flex items-center gap-1 py-2 font-medium transition duration-300 ${isActive
+                    ? "text-blue-600"
+                    : "text-gray-700 hover:text-blue-600"
                   }`
                 }
               >
@@ -85,20 +83,20 @@ const Navbar = () => {
               {/* Dropdown */}
               <div className="invisible absolute left-1/2 top-full w-72 -translate-x-1/2 translate-y-3 rounded-2xl border border-gray-100 bg-white p-3 opacity-0 shadow-xl transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
 
-<NavLink
-  to="/services/web-development-data-solutions"
-  className="block rounded-xl px-4 py-3 transition hover:bg-blue-50"
->
-  <p className="font-semibold text-gray-900">
-    Web Development & Data Analytics
-  </p>
+                <NavLink
+                  to="/services/web-development-data-solutions"
+                  className="block rounded-xl px-4 py-3 transition hover:bg-blue-50"
+                >
+                  <p className="font-semibold text-gray-900">
+                    Web Development & Data Analytics
+                  </p>
 
-  <p className="mt-1 text-sm text-gray-500">
-    Websites, applications & data-driven solutions
-  </p>
-</NavLink>
+                  <p className="mt-1 text-sm text-gray-500">
+                    Software, Web applications & data-driven solutions
+                  </p>
+                </NavLink>
 
-    
+
 
                 <NavLink
                   to="/services/e-commerce-development"
@@ -136,7 +134,7 @@ const Navbar = () => {
                   </p>
                 </NavLink>
 
-                
+
 
               </div>
             </li>
@@ -214,10 +212,9 @@ const Navbar = () => {
                 end
                 onClick={closeMobileMenu}
                 className={({ isActive }) =>
-                  `rounded-xl px-4 py-3 font-medium transition ${
-                    isActive
-                      ? "bg-blue-50 text-blue-600"
-                      : "text-gray-700 hover:bg-gray-50"
+                  `rounded-xl px-4 py-3 font-medium transition ${isActive
+                    ? "bg-blue-50 text-blue-600"
+                    : "text-gray-700 hover:bg-gray-50"
                   }`
                 }
               >
@@ -229,10 +226,9 @@ const Navbar = () => {
                 to="/about"
                 onClick={closeMobileMenu}
                 className={({ isActive }) =>
-                  `rounded-xl px-4 py-3 font-medium transition ${
-                    isActive
-                      ? "bg-blue-50 text-blue-600"
-                      : "text-gray-700 hover:bg-gray-50"
+                  `rounded-xl px-4 py-3 font-medium transition ${isActive
+                    ? "bg-blue-50 text-blue-600"
+                    : "text-gray-700 hover:bg-gray-50"
                   }`
                 }
               >
@@ -249,76 +245,79 @@ const Navbar = () => {
                   <span>Services</span>
 
                   <HiOutlineChevronDown
-                    className={`transition duration-300 ${
-                      servicesOpen ? "rotate-180 text-blue-600" : ""
-                    }`}
+                    className={`transition duration-300 ${servicesOpen ? "rotate-180 text-blue-600" : ""
+                      }`}
                   />
                 </button>
 
                 {servicesOpen && (
-                  <div className="ml-4 mt-1 border-l-2 border-blue-100 pl-3">
+                  <div className="ml-3 mt-2 space-y-2 border-l-2 border-blue-100 pl-3">
 
                     <NavLink
-                      to="/services"
+                      to="/services/web-development-data-solutions"
                       onClick={closeMobileMenu}
-                      className="block rounded-lg px-4 py-2.5 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600"
+                      className="block rounded-xl border border-blue-100 bg-blue-50/70 p-4 transition hover:bg-blue-50"
                     >
-                      Website Development
+                      <p className="font-semibold text-gray-900">
+                        Web Development & Data Analytics
+                      </p>
+                      <p className="mt-1 text-sm leading-6 text-gray-500">
+                        Software, Web applications & data-driven solutions
+                      </p>
                     </NavLink>
 
                     <NavLink
-                      to="/services"
+                      to="/services/e-commerce-development"
                       onClick={closeMobileMenu}
-                      className="block rounded-lg px-4 py-2.5 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600"
+                      className="block rounded-xl border border-gray-100 bg-white p-4 transition hover:border-blue-100 hover:bg-blue-50"
                     >
-                      MERN Stack Development
+                      <p className="font-semibold text-gray-900">
+                        E-Commerce Development
+                      </p>
+                      <p className="mt-1 text-sm leading-6 text-gray-500">
+                        Powerful online stores
+                      </p>
                     </NavLink>
 
                     <NavLink
-                      to="/services"
+                      to="/services/ui-ux-design"
                       onClick={closeMobileMenu}
-                      className="block rounded-lg px-4 py-2.5 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600"
+                      className="block rounded-xl border border-gray-100 bg-white p-4 transition hover:border-blue-100 hover:bg-blue-50"
                     >
-                      Custom Web Applications
+                      <p className="font-semibold text-gray-900">
+                        UI/UX Design
+                      </p>
+                      <p className="mt-1 text-sm leading-6 text-gray-500">
+                        Clean and user-friendly interfaces
+                      </p>
                     </NavLink>
 
                     <NavLink
-                      to="/services"
+                      to="/services/seo-digital-marketing"
                       onClick={closeMobileMenu}
-                      className="block rounded-lg px-4 py-2.5 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600"
+                      className="block rounded-xl border border-gray-100 bg-white p-4 transition hover:border-blue-100 hover:bg-blue-50"
                     >
-                      E-Commerce Development
+                      <p className="font-semibold text-gray-900">
+                        SEO & Digital Marketing
+                      </p>
+                      <p className="mt-1 text-sm leading-6 text-gray-500">
+                        Improve online visibility
+                      </p>
                     </NavLink>
-
-                    <NavLink
-                      to="/services"
-                      onClick={closeMobileMenu}
-                      className="block rounded-lg px-4 py-2.5 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600"
-                    >
-                      UI/UX Design
-                    </NavLink>
-
-                  <NavLink
-  to="/services"
-  onClick={closeMobileMenu}
-  className="block rounded-lg px-4 py-2.5 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600"
->
-  SEO & Digital Marketing
-</NavLink>
 
                   </div>
                 )}
               </div>
+
 
               {/* Portfolio */}
               <NavLink
                 to="/portfolio"
                 onClick={closeMobileMenu}
                 className={({ isActive }) =>
-                  `rounded-xl px-4 py-3 font-medium transition ${
-                    isActive
-                      ? "bg-blue-50 text-blue-600"
-                      : "text-gray-700 hover:bg-gray-50"
+                  `rounded-xl px-4 py-3 font-medium transition ${isActive
+                    ? "bg-blue-50 text-blue-600"
+                    : "text-gray-700 hover:bg-gray-50"
                   }`
                 }
               >
@@ -330,10 +329,9 @@ const Navbar = () => {
                 to="/pricing"
                 onClick={closeMobileMenu}
                 className={({ isActive }) =>
-                  `rounded-xl px-4 py-3 font-medium transition ${
-                    isActive
-                      ? "bg-blue-50 text-blue-600"
-                      : "text-gray-700 hover:bg-gray-50"
+                  `rounded-xl px-4 py-3 font-medium transition ${isActive
+                    ? "bg-blue-50 text-blue-600"
+                    : "text-gray-700 hover:bg-gray-50"
                   }`
                 }
               >
@@ -345,10 +343,9 @@ const Navbar = () => {
                 to="/contact"
                 onClick={closeMobileMenu}
                 className={({ isActive }) =>
-                  `rounded-xl px-4 py-3 font-medium transition ${
-                    isActive
-                      ? "bg-blue-50 text-blue-600"
-                      : "text-gray-700 hover:bg-gray-50"
+                  `rounded-xl px-4 py-3 font-medium transition ${isActive
+                    ? "bg-blue-50 text-blue-600"
+                    : "text-gray-700 hover:bg-gray-50"
                   }`
                 }
               >
