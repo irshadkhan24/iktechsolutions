@@ -53,9 +53,39 @@ const slides = [
   },
 ];
 
+// LEFT SIDE ANIMATION
+const leftContainer = {
+  hidden: {
+    opacity: 1,
+  },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15,
+      delayChildren: 0.15,
+    },
+  },
+};
+
+const leftItem = {
+  hidden: {
+    opacity: 0,
+    y: 18,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.55,
+      ease: "easeOut",
+    },
+  },
+};
+
 const Hero = () => {
   const [activeSlide, setActiveSlide] = useState(0);
 
+  // AUTOMATIC SLIDER
   useEffect(() => {
     const interval = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % slides.length);
@@ -76,17 +106,15 @@ const Hero = () => {
           {/* LEFT SECTION */}
 
           <motion.div
-            initial={{ opacity: 0, x: -80 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
+            variants={leftContainer}
+            initial="hidden"
+            animate="visible"
           >
 
-            {/* Moving Badge */}
+            {/* MOVING BADGE */}
 
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              variants={leftItem}
               className="relative mb-2 w-full max-w-md overflow-hidden rounded-full border border-blue-100 bg-blue-50 py-2"
             >
               <div className="flex w-max animate-marquee whitespace-nowrap">
@@ -107,12 +135,10 @@ const Hero = () => {
               </div>
             </motion.div>
 
-            {/* Main Heading */}
+            {/* MAIN HEADING */}
 
             <motion.h1
-              initial={{ opacity: 0, y: 35 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.3 }}
+              variants={leftItem}
               className="mt-8 break-words text-4xl font-black leading-tight text-slate-900 sm:text-5xl lg:text-7xl"
             >
               We Build
@@ -130,12 +156,10 @@ const Hero = () => {
               That Grow Businesses
             </motion.h1>
 
-            {/* Description */}
+            {/* DESCRIPTION */}
 
             <motion.p
-              initial={{ opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.45 }}
+              variants={leftItem}
               className="mt-8 text-lg leading-8 text-gray-600"
             >
               We design and develop high-performance websites,
@@ -143,14 +167,13 @@ const Hero = () => {
               businesses grow online.
             </motion.p>
 
-            {/* Buttons */}
+            {/* BUTTONS */}
 
             <motion.div
-              initial={{ opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.55 }}
+              variants={leftItem}
               className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:gap-5"
             >
+
               <Link
                 to="/contact"
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-4 font-semibold text-white shadow-lg shadow-blue-200 transition-all duration-300 hover:bg-orange-500 hover:shadow-orange-200 sm:w-auto sm:px-7"
@@ -165,16 +188,16 @@ const Hero = () => {
               >
                 View Portfolio
               </Link>
+
             </motion.div>
 
-            {/* Features */}
+            {/* FEATURES */}
 
             <motion.div
-              initial={{ opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.65 }}
+              variants={leftItem}
               className="mt-12 grid grid-cols-2 gap-5"
             >
+
               {[
                 {
                   title: "SEO Friendly",
@@ -192,15 +215,9 @@ const Hero = () => {
                   title: "Premium UI",
                   color: "text-blue-600",
                 },
-              ].map((feature, index) => (
-                <motion.div
+              ].map((feature) => (
+                <div
                   key={feature.title}
-                  initial={{ opacity: 0, x: -15 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{
-                    duration: 0.5,
-                    delay: 0.75 + index * 0.12,
-                  }}
                   className="flex items-center gap-3"
                 >
                   <FaCheckCircle className={feature.color} />
@@ -208,8 +225,9 @@ const Hero = () => {
                   <span className="font-medium text-gray-700">
                     {feature.title}
                   </span>
-                </motion.div>
+                </div>
               ))}
+
             </motion.div>
 
           </motion.div>
@@ -217,45 +235,56 @@ const Hero = () => {
           {/* RIGHT SECTION */}
 
           <motion.div
-            initial={{ opacity: 0, x: 80 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{
+              duration: 0.8,
+              delay: 0.3,
+              ease: "easeOut",
+            }}
             className="relative flex items-center justify-center"
           >
 
-            {/* Background Decorations */}
+            {/* BACKGROUND DECORATIONS */}
 
             <div className="absolute -right-0 -top-10 h-64 w-64 rounded-full bg-blue-200/50 blur-3xl" />
 
             <div className="absolute -bottom-10 left-0 h-56 w-56 rounded-full bg-orange-200/50 blur-3xl" />
 
-            {/* Main Card */}
+            {/* MAIN CARD */}
 
             <div className="relative w-full max-w-sm overflow-hidden rounded-3xl border border-slate-100 bg-white p-6 shadow-2xl">
 
-              {/* Animated Content */}
+              {/* SLIDER CONTENT */}
 
               <div className="relative min-h-[330px]">
 
-                <AnimatePresence mode="wait">
+                <AnimatePresence mode="wait" initial={false}>
 
                   <motion.div
                     key={activeSlide}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -15 }}
-                    transition={{ duration: 0.45 }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{
+                      duration: 0.3,
+                      ease: "easeInOut",
+                    }}
                   >
 
-                    {/* Icon */}
+                    {/* ICON */}
 
                     <div className="flex justify-center">
+
                       <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-orange-500 shadow-lg shadow-blue-200">
+
                         <SlideIcon className="text-3xl text-white" />
+
                       </div>
+
                     </div>
 
-                    {/* Title */}
+                    {/* TITLE */}
 
                     <h3 className="mt-6 text-center text-2xl font-extrabold leading-tight text-slate-900">
                       {currentSlide.title}
@@ -265,9 +294,10 @@ const Hero = () => {
                       {currentSlide.subtitle}
                     </p>
 
-                    {/* Technologies */}
+                    {/* TECHNOLOGIES */}
 
                     <div className="mt-5 flex flex-wrap justify-center gap-2">
+
                       {currentSlide.technologies.map((tech) => (
                         <span
                           key={tech}
@@ -276,27 +306,32 @@ const Hero = () => {
                           {tech}
                         </span>
                       ))}
+
                     </div>
 
-                    {/* Divider */}
+                    {/* DIVIDER */}
 
                     <div className="mx-auto mt-6 h-1 w-20 rounded-full bg-gradient-to-r from-blue-600 to-orange-500" />
 
-                    {/* Features */}
+                    {/* FEATURES */}
 
                     <div className="mt-5 space-y-3">
+
                       {currentSlide.features.map((feature) => (
                         <div
                           key={feature}
                           className="flex items-center gap-3"
                         >
+
                           <FaCheckCircle className="shrink-0 text-sm text-orange-500" />
 
                           <span className="text-sm font-medium text-slate-600">
                             {feature}
                           </span>
+
                         </div>
                       ))}
+
                     </div>
 
                   </motion.div>
@@ -305,7 +340,7 @@ const Hero = () => {
 
               </div>
 
-              {/* Clients & Projects */}
+              {/* CLIENTS & PROJECTS */}
 
               <div className="mt-5 grid grid-cols-2 divide-x divide-slate-200 border-t border-slate-100 pt-5 text-center">
 
@@ -331,23 +366,27 @@ const Hero = () => {
 
               </div>
 
-              {/* Bottom Label */}
+              {/* BOTTOM LABEL */}
 
               <div className="mt-5 rounded-xl border border-slate-100 bg-slate-50 p-3 text-center">
+
                 <p className="text-xs font-semibold text-slate-700">
                   <span className="mr-2 text-orange-500">●</span>
                   {currentSlide.bottom}
                 </p>
+
               </div>
 
-              {/* Slider Indicators */}
+              {/* SLIDER INDICATORS */}
 
               <div className="mt-5 flex justify-center gap-2">
+
                 {slides.map((slide, index) => (
                   <button
                     key={slide.number}
                     onClick={() => setActiveSlide(index)}
                     aria-label={`Show slide ${index + 1}`}
+                    aria-pressed={activeSlide === index}
                     className={`h-2.5 rounded-full transition-all duration-500 ${
                       activeSlide === index
                         ? "w-8 bg-orange-500"
@@ -355,6 +394,7 @@ const Hero = () => {
                     }`}
                   />
                 ))}
+
               </div>
 
             </div>
