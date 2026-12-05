@@ -1,6 +1,8 @@
 
 import { Link } from "react-router-dom";
 import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
+import { motion } from "framer-motion";
+import ScrollReveal from "../common/ScrollReveal";
 
 const projects = [
   {
@@ -48,42 +50,49 @@ const PortfolioPreview = () => {
 
         {/* Heading */}
 
-        <div className="mb-16 text-center">
+        <ScrollReveal>
+          <div className="mb-16 text-center">
 
-          <div className="inline-flex items-center gap-3 rounded-full border border-orange-200 bg-orange-50 px-5 py-2">
+            <div className="inline-flex items-center gap-3 rounded-full border border-orange-200 bg-orange-50 px-5 py-2">
 
-            <span className="h-2 w-2 rounded-full bg-orange-500"></span>
+              <span className="h-2 w-2 rounded-full bg-orange-500"></span>
 
-            <span className="text-sm font-bold uppercase tracking-[0.2em] text-blue-700">
-              Our Portfolio
-            </span>
+              <span className="text-sm font-bold uppercase tracking-[0.2em] text-blue-700">
+                Our Portfolio
+              </span>
+
+            </div>
+
+            <h2 className="mt-6 text-4xl font-black text-slate-900 md:text-5xl">
+              Our Recent
+              <span className="text-blue-600"> Projects</span>
+            </h2>
+
+            <div className="mx-auto mt-6 h-1.5 w-24 rounded-full bg-gradient-to-r from-blue-600 to-orange-500"></div>
+
+            <p className="mx-auto mt-6 max-w-2xl leading-8 text-slate-500">
+              Explore some of our recent projects built with modern
+              technologies and a focus on performance, usability and design.
+            </p>
 
           </div>
-
-          <h2 className="mt-6 text-4xl font-black text-slate-900 md:text-5xl">
-
-            Our Recent
-
-            <span className="text-blue-600"> Projects</span>
-
-          </h2>
-
-          <div className="mx-auto mt-6 h-1.5 w-24 rounded-full bg-gradient-to-r from-blue-600 to-orange-500"></div>
-
-          <p className="mx-auto mt-6 max-w-2xl leading-8 text-slate-500">
-            Explore some of our recent projects built with modern
-            technologies and a focus on performance, usability and design.
-          </p>
-
-        </div>
+        </ScrollReveal>
 
         {/* Project Cards */}
 
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
 
           {projects.map((project, index) => (
-            <div
+            <motion.div
               key={index}
+              initial={{ opacity: 0, y: 45 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.15 }}
+              transition={{
+                duration: 0.7,
+                delay: index * 0.15,
+                ease: "easeOut",
+              }}
               className="group overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm transition-all duration-500 hover:-translate-y-2 hover:border-orange-200 hover:shadow-2xl hover:shadow-blue-100/70"
             >
 
@@ -111,11 +120,9 @@ const PortfolioPreview = () => {
                 {/* Category on Image */}
 
                 <div className="absolute bottom-5 left-5">
-
                   <span className="rounded-full border border-white/30 bg-white/15 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
                     {project.category}
                   </span>
-
                 </div>
 
               </div>
@@ -175,28 +182,30 @@ const PortfolioPreview = () => {
 
               </div>
 
-            </div>
+            </motion.div>
           ))}
 
         </div>
 
         {/* View All Projects */}
 
-        <div className="mt-14 flex justify-center">
+        <ScrollReveal delay={0.3}>
+          <div className="mt-14 flex justify-center">
 
-          <Link
-            to="/portfolio"
-            className="group inline-flex items-center gap-3 rounded-xl bg-blue-600 px-8 py-4 font-bold text-white shadow-lg shadow-blue-200 transition-all duration-300 hover:-translate-y-1 hover:bg-orange-500 hover:shadow-orange-200"
-          >
-            View All Projects
+            <Link
+              to="/portfolio"
+              className="group inline-flex items-center gap-3 rounded-xl bg-blue-600 px-8 py-4 font-bold text-white shadow-lg shadow-blue-200 transition-all duration-300 hover:-translate-y-1 hover:bg-orange-500 hover:shadow-orange-200"
+            >
+              View All Projects
 
-            <span className="text-xl transition-transform duration-300 group-hover:translate-x-1">
-              →
-            </span>
+              <span className="text-xl transition-transform duration-300 group-hover:translate-x-1">
+                →
+              </span>
 
-          </Link>
+            </Link>
 
-        </div>
+          </div>
+        </ScrollReveal>
 
       </div>
 

@@ -1,3 +1,7 @@
+
+import { motion } from "framer-motion";
+import ScrollReveal from "../common/ScrollReveal";
+
 const testimonials = [
   {
     name: "Client Name",
@@ -21,29 +25,45 @@ const Testimonials = () => {
     <section className="py-24 bg-slate-50">
       <div className="max-w-7xl mx-auto px-6">
 
-        <div className="text-center max-w-3xl mx-auto">
-          <p className="text-sm font-semibold uppercase tracking-[0.25em] text-blue-600">
-            Testimonials
-          </p>
+        {/* HEADER */}
+        <ScrollReveal>
+          <div className="text-center max-w-3xl mx-auto">
 
-          <h2 className="mt-3 text-3xl md:text-5xl font-bold text-slate-900">
-            What Our Clients Say
-          </h2>
+            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-blue-600">
+              Testimonials
+            </p>
 
-          <p className="mt-5 text-slate-500">
-            We focus on delivering quality digital experiences and building
-            long-term relationships with our clients.
-          </p>
-        </div>
+            <h2 className="mt-3 text-3xl md:text-5xl font-bold text-slate-900">
+              What Our Clients Say
+            </h2>
 
+            <p className="mt-5 text-slate-500">
+              We focus on delivering quality digital experiences and building
+              long-term relationships with our clients.
+            </p>
+
+          </div>
+        </ScrollReveal>
+
+        {/* TESTIMONIAL CARDS */}
         <div className="grid md:grid-cols-3 gap-6 mt-14">
+
           {testimonials.map((testimonial, index) => (
-            <div
+            <motion.div
               key={index}
+              initial={{ opacity: 0, y: 35 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{
+                duration: 0.65,
+                delay: index * 0.15,
+                ease: "easeOut",
+              }}
               className="bg-white rounded-3xl p-8 border border-slate-200
               shadow-sm transition duration-300
               hover:-translate-y-2 hover:shadow-xl"
             >
+
               <div className="text-yellow-400 text-lg tracking-widest">
                 ★★★★★
               </div>
@@ -53,11 +73,14 @@ const Testimonials = () => {
               </p>
 
               <div className="mt-8 flex items-center gap-4">
+
                 <div className="w-12 h-12 rounded-full bg-blue-100
                   flex items-center justify-center">
+
                   <span className="font-bold text-blue-600">
                     {testimonial.name.charAt(0)}
                   </span>
+
                 </div>
 
                 <div>
@@ -69,14 +92,20 @@ const Testimonials = () => {
                     {testimonial.role}
                   </p>
                 </div>
+
               </div>
-            </div>
+
+            </motion.div>
           ))}
+
         </div>
 
-        <p className="text-center text-xs text-slate-400 mt-8">
-          Replace these placeholders with verified client testimonials.
-        </p>
+        {/* DISCLAIMER */}
+        <ScrollReveal delay={0.15}>
+          <p className="text-center text-xs text-slate-400 mt-8">
+            Replace these placeholders with verified client testimonials.
+          </p>
+        </ScrollReveal>
 
       </div>
     </section>

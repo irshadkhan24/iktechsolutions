@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+
 import {
   HiOutlineArrowRight,
   HiOutlineEnvelope,
@@ -25,9 +26,10 @@ const Contact = () => {
   return (
     <main className="bg-white text-gray-900">
 
-      {/* HERO */}
+      {/* ================= HERO ================= */}
       <section className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-orange-50">
         <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8 lg:py-28">
+
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -50,10 +52,12 @@ const Contact = () => {
               the right solution for you.
             </p>
           </motion.div>
+
         </div>
       </section>
 
-      {/* CONTACT SECTION */}
+
+      {/* ================= CONTACT SECTION ================= */}
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
 
@@ -63,7 +67,7 @@ const Contact = () => {
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: false, amount: 0.15 }}
               transition={{ duration: 0.6 }}
             >
               <p className="font-semibold text-blue-600">
@@ -79,6 +83,7 @@ const Contact = () => {
                 e-commerce solution, UI/UX design or SEO and digital
                 marketing services, we're here to help.
               </p>
+
 
               {/* CONTACT INFO */}
               <div className="mt-10 space-y-6">
@@ -103,6 +108,7 @@ const Contact = () => {
                   </div>
                 </div>
 
+
                 {/* PHONE */}
                 <div className="flex items-start gap-4">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-xl text-[#F47A20]">
@@ -123,6 +129,7 @@ const Contact = () => {
                   </div>
                 </div>
 
+
                 {/* LOCATION */}
                 <div className="flex items-start gap-4">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-xl text-blue-600">
@@ -139,6 +146,7 @@ const Contact = () => {
                     </p>
                   </div>
                 </div>
+
 
                 {/* WORKING HOURS */}
                 <div className="flex items-start gap-4">
@@ -162,6 +170,7 @@ const Contact = () => {
                 </div>
 
               </div>
+
 
               {/* QUICK POINTS */}
               <div className="mt-10 rounded-2xl border border-gray-200 bg-gray-50 p-6">
@@ -193,13 +202,15 @@ const Contact = () => {
 
                 </div>
               </div>
+
             </motion.div>
 
-            {/* FORM */}
+
+            {/* ================= FORM ================= */}
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: false, amount: 0.15 }}
               transition={{ duration: 0.6 }}
               className="rounded-3xl border border-gray-200 bg-white p-7 shadow-lg sm:p-9"
             >
@@ -236,6 +247,7 @@ const Contact = () => {
                   />
                 </div>
 
+
                 {/* EMAIL */}
                 <div>
                   <label className="mb-2 block text-sm font-semibold text-gray-700">
@@ -251,6 +263,7 @@ const Contact = () => {
                   />
                 </div>
 
+
                 {/* PHONE */}
                 <div>
                   <label className="mb-2 block text-sm font-semibold text-gray-700">
@@ -264,6 +277,7 @@ const Contact = () => {
                     className="w-full rounded-xl border border-gray-300 px-4 py-3.5 outline-none transition focus:border-[#F47A20] focus:ring-2 focus:ring-orange-100"
                   />
                 </div>
+
 
                 {/* SERVICE */}
                 <div>
@@ -302,6 +316,7 @@ const Contact = () => {
                   </select>
                 </div>
 
+
                 {/* BUDGET */}
                 <div>
                   <label className="mb-2 block text-sm font-semibold text-gray-700">
@@ -338,6 +353,7 @@ const Contact = () => {
                   </select>
                 </div>
 
+
                 {/* MESSAGE */}
                 <div>
                   <label className="mb-2 block text-sm font-semibold text-gray-700">
@@ -353,6 +369,7 @@ const Contact = () => {
                   />
                 </div>
 
+
                 {/* SUCCESS MESSAGE */}
                 {submitted && (
                   <div className="rounded-xl border border-green-200 bg-green-50 p-4 text-sm font-medium text-green-700">
@@ -361,10 +378,11 @@ const Contact = () => {
                   </div>
                 )}
 
+
                 {/* BUTTON */}
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-4 font-semibold text-white shadow-lg transition duration-300 hover:bg-[#F47A20] hover:-translate-y-1"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-4 font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-[#F47A20]"
                 >
                   Send Message
                   <HiOutlineArrowRight className="text-xl" />
@@ -377,9 +395,16 @@ const Contact = () => {
         </div>
       </section>
 
-      {/* CTA */}
+
+      {/* ================= CTA ================= */}
       <section className="bg-gray-950 py-20 text-white">
-        <div className="mx-auto max-w-4xl px-6 text-center lg:px-8">
+        <motion.div
+          className="mx-auto max-w-4xl px-6 text-center lg:px-8"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{ duration: 0.7 }}
+        >
 
           <p className="font-semibold text-[#F47A20]">
             HAVE A PROJECT IN MIND?
@@ -403,7 +428,7 @@ const Contact = () => {
             <HiOutlineArrowRight className="text-xl" />
           </a>
 
-        </div>
+        </motion.div>
       </section>
 
     </main>

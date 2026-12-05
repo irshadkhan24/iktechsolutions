@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+
 import {
   FiExternalLink,
   FiGithub,
@@ -106,12 +107,16 @@ const Portfolio = () => {
 
   return (
     <main className="min-h-screen bg-white text-slate-900">
-      {/* Hero Section */}
+
+      {/* ================= HERO SECTION ================= */}
       <section className="relative overflow-hidden bg-slate-950 px-5 py-16 text-white sm:py-20">
+
         <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-orange-500/20 blur-3xl" />
+
         <div className="pointer-events-none absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-blue-500/20 blur-3xl" />
 
         <div className="relative mx-auto max-w-7xl">
+
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -144,14 +149,27 @@ const Portfolio = () => {
               <FiArrowUpRight size={18} />
             </a>
           </motion.div>
+
         </div>
       </section>
 
-      {/* Projects Section */}
-      <section id="projects" className="scroll-mt-20 px-5 py-14 sm:py-16">
+
+      {/* ================= PROJECTS SECTION ================= */}
+      <section
+        id="projects"
+        className="scroll-mt-20 px-5 py-14 sm:py-16"
+      >
         <div className="mx-auto max-w-7xl">
+
           <div className="mb-7 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <div>
+
+            {/* SECTION HEADING */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.15 }}
+              transition={{ duration: 0.6 }}
+            >
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-orange-500 sm:text-sm">
                 Selected Work
               </p>
@@ -164,10 +182,17 @@ const Portfolio = () => {
                 Websites and applications built to solve real
                 problems through thoughtful design and development.
               </p>
-            </div>
+            </motion.div>
 
-            {/* Category Filters */}
-            <div className="flex flex-wrap gap-2">
+
+            {/* CATEGORY FILTERS */}
+            <motion.div
+              className="flex flex-wrap gap-2"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.15 }}
+              transition={{ duration: 0.5 }}
+            >
               {categories.map((category) => (
                 <button
                   key={category}
@@ -183,25 +208,33 @@ const Portfolio = () => {
                   {category}
                 </button>
               ))}
-            </div>
+            </motion.div>
+
           </div>
 
-          {/* Project Cards */}
+
+          {/* PROJECT CARDS */}
           <div className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
             {filteredProjects.map((project, index) => {
               const previewFailed = failedPreviews.includes(project.title);
 
               return (
                 <motion.article
-                  key={project.title}
-                  initial={{ opacity: 0, y: 18 }}
+                  key={`${activeCategory}-${project.title}`}
+                  initial={{ opacity: 0, y: 25 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.1 }}
-                  transition={{ duration: 0.35, delay: (index % 3) * 0.06 }}
+                  viewport={{ once: false, amount: 0.1 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: (index % 3) * 0.1,
+                  }}
                   className="group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-lg"
                 >
-                  {/* Preview */}
+
+                  {/* PREVIEW */}
                   <div className="relative aspect-[16/10] overflow-hidden border-b border-slate-100 bg-slate-100">
+
                     {!previewFailed &&
                       project.previewType === "website" &&
                       project.live && (
@@ -232,9 +265,11 @@ const Portfolio = () => {
                       (project.previewType === "image" && !project.image)) && (
                       <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-slate-900 to-slate-700 px-4 text-center text-white">
                         <FiCode size={32} />
+
                         <span className="text-sm font-semibold">
                           {project.title}
                         </span>
+
                         <span className="text-xs text-slate-300">
                           Project Preview
                         </span>
@@ -244,10 +279,13 @@ const Portfolio = () => {
                     <span className="absolute left-3 top-3 z-10 max-w-[85%] truncate rounded-md border border-slate-200/70 bg-white/95 px-2.5 py-1 text-[10px] font-bold text-slate-700 shadow-sm sm:text-xs">
                       {project.category}
                     </span>
+
                   </div>
 
-                  {/* Project Details */}
+
+                  {/* PROJECT DETAILS */}
                   <div className="flex flex-1 flex-col p-4 sm:p-5">
+
                     <h3 className="text-base font-bold leading-6 text-slate-900 transition group-hover:text-orange-500 sm:text-lg">
                       {project.title}
                     </h3>
@@ -256,7 +294,8 @@ const Portfolio = () => {
                       {project.description}
                     </p>
 
-                    {/* Tech Stack */}
+
+                    {/* TECH STACK */}
                     <div className="mt-4 flex flex-wrap gap-1.5">
                       {project.tech.map((technology) => (
                         <span
@@ -268,9 +307,11 @@ const Portfolio = () => {
                       ))}
                     </div>
 
-                    {/* Buttons */}
+
+                    {/* BUTTONS */}
                     {(project.live || project.github) && (
-                      <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4 mt-5">
+                      <div className="mt-auto mt-5 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
+
                         {project.live && (
                           <a
                             href={project.live}
@@ -294,19 +335,30 @@ const Portfolio = () => {
                             Source Code
                           </a>
                         )}
+
                       </div>
                     )}
+
                   </div>
                 </motion.article>
               );
             })}
+
           </div>
         </div>
       </section>
 
-      {/* Call to Action */}
+
+      {/* ================= CALL TO ACTION ================= */}
       <section className="px-5 pb-14 sm:pb-16">
-        <div className="mx-auto max-w-7xl overflow-hidden rounded-2xl bg-orange-500 px-5 py-10 text-center text-white sm:px-10 sm:py-12">
+
+        <motion.div
+          className="mx-auto max-w-7xl overflow-hidden rounded-2xl bg-orange-500 px-5 py-10 text-center text-white sm:px-10 sm:py-12"
+          initial={{ opacity: 0, y: 35 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{ duration: 0.7 }}
+        >
           <h2 className="text-2xl font-bold sm:text-3xl">
             Have a Project in Mind?
           </h2>
@@ -323,8 +375,10 @@ const Portfolio = () => {
             Let&apos;s Talk
             <FiArrowUpRight size={18} />
           </a>
-        </div>
+        </motion.div>
+
       </section>
+
     </main>
   );
 };

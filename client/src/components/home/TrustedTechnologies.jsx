@@ -1,3 +1,7 @@
+
+import { motion } from "framer-motion";
+import ScrollReveal from "../common/ScrollReveal";
+
 const technologies = [
   "React.js",
   "JavaScript",
@@ -20,29 +24,39 @@ const TrustedTechnologies = () => {
       <div className="mx-auto max-w-7xl px-6">
 
         {/* HEADER */}
-        <div className="text-center">
+        <ScrollReveal>
+          <div className="text-center">
 
-          <p className="text-sm font-semibold uppercase tracking-[0.25em] text-blue-600">
-            Trusted Technologies
-          </p>
+            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-blue-600">
+              Trusted Technologies
+            </p>
 
-          <h2 className="mt-3 text-2xl font-bold text-slate-900 md:text-3xl">
-            Built With Modern Technology
-          </h2>
+            <h2 className="mt-3 text-2xl font-bold text-slate-900 md:text-3xl">
+              Built With Modern Technology
+            </h2>
 
-          <p className="mx-auto mt-3 max-w-2xl text-slate-500">
-            We use modern and scalable technologies to build fast,
-            reliable and high-performance digital products.
-          </p>
+            <p className="mx-auto mt-3 max-w-2xl text-slate-500">
+              We use modern and scalable technologies to build fast,
+              reliable and high-performance digital products.
+            </p>
 
-        </div>
+          </div>
+        </ScrollReveal>
 
         {/* TECHNOLOGIES */}
         <div className="mt-10 flex flex-wrap justify-center gap-4">
 
-          {technologies.map((technology) => (
-            <div
+          {technologies.map((technology, index) => (
+            <motion.div
               key={technology}
+              initial={{ opacity: 0, y: 25, scale: 0.95 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.5,
+                delay: (index % 6) * 0.08,
+                ease: "easeOut",
+              }}
               className="
                 flex min-h-[72px] w-[calc(50%-8px)]
                 items-center justify-center
@@ -61,7 +75,7 @@ const TrustedTechnologies = () => {
               <span className="text-sm font-semibold text-slate-700">
                 {technology}
               </span>
-            </div>
+            </motion.div>
           ))}
 
         </div>

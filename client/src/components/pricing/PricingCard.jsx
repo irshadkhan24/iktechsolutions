@@ -1,9 +1,18 @@
+
 import { Link } from "react-router-dom";
 import { FaCheck } from "react-icons/fa";
+import { motion } from "framer-motion";
 
 const PricingCard = ({ plan, price, description, features, popular }) => {
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0, y: 45 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: false, amount: 0.15 }}
+      transition={{
+        duration: 0.7,
+        ease: "easeOut",
+      }}
       className={`relative flex h-full flex-col rounded-3xl p-8
       bg-white border transition duration-300
       hover:-translate-y-2 hover:shadow-2xl
@@ -76,7 +85,7 @@ const PricingCard = ({ plan, price, description, features, popular }) => {
         {price === "Custom" ? "Request a Quote" : "Choose Plan"}
         <span className="ml-2">→</span>
       </Link>
-    </div>
+    </motion.div>
   );
 };
 

@@ -1,4 +1,7 @@
+
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import ScrollReveal from "../common/ScrollReveal";
 import PricingCard from "./PricingCard";
 
 const plans = [
@@ -54,45 +57,58 @@ const PricingTable = () => {
       <div className="mx-auto max-w-7xl px-6">
 
         {/* Heading */}
-        <div className="mb-16 text-center">
-          <span className="font-semibold uppercase tracking-widest text-blue-600">
-            Pricing
-          </span>
+        <ScrollReveal>
+          <div className="mb-16 text-center">
+            <span className="font-semibold uppercase tracking-widest text-blue-600">
+              Pricing
+            </span>
 
-          <h2 className="mt-4 text-4xl font-bold text-slate-900 md:text-5xl">
-            Choose Your Plan
-          </h2>
+            <h2 className="mt-4 text-4xl font-bold text-slate-900 md:text-5xl">
+              Choose Your Plan
+            </h2>
 
-          <p className="mx-auto mt-5 max-w-2xl leading-7 text-gray-600">
-            Flexible pricing options designed for startups, growing
-            businesses and enterprises.
-          </p>
-        </div>
+            <p className="mx-auto mt-5 max-w-2xl leading-7 text-gray-600">
+              Flexible pricing options designed for startups, growing
+              businesses and enterprises.
+            </p>
+          </div>
+        </ScrollReveal>
 
         {/* Pricing Cards */}
         <div className="grid items-stretch gap-8 lg:grid-cols-3">
           {plans.map((plan, index) => (
-            <PricingCard
+            <motion.div
               key={index}
-              {...plan}
-            />
+              initial={{ opacity: 0, y: 35 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.1 }}
+              transition={{
+                duration: 0.7,
+                delay: index * 0.15,
+                ease: "easeOut",
+              }}
+            >
+              <PricingCard {...plan} />
+            </motion.div>
           ))}
         </div>
 
         {/* Note */}
-        <div className="mt-12 text-center">
-          <p className="text-sm text-gray-500">
-            Need something different?
-          </p>
+        <ScrollReveal delay={0.2}>
+          <div className="mt-12 text-center">
+            <p className="text-sm text-gray-500">
+              Need something different?
+            </p>
 
-          <Link
-            to="/contact"
-            className="mt-2 inline-flex items-center font-semibold text-blue-600 hover:text-blue-700"
-          >
-            Talk to us about your custom requirements
-            <span className="ml-2">→</span>
-          </Link>
-        </div>
+            <Link
+              to="/contact"
+              className="mt-2 inline-flex items-center font-semibold text-blue-600 hover:text-blue-700"
+            >
+              Talk to us about your custom requirements
+              <span className="ml-2">→</span>
+            </Link>
+          </div>
+        </ScrollReveal>
 
       </div>
     </section>

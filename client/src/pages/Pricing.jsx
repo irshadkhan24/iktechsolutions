@@ -1,6 +1,7 @@
 
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+
 import {
   HiOutlineCheckCircle,
   HiOutlineArrowRight,
@@ -12,660 +13,703 @@ import {
   HiOutlineMagnifyingGlass,
 } from "react-icons/hi2";
 
+const serviceCategories = [
+  {
+    title: "Web Development",
+    description:
+      "Modern, responsive and scalable websites and web applications built to grow your business.",
+    icon: HiOutlineCodeBracket,
+    services: [
+      {
+        name: "Modern Website Development",
+        price: "₹15,000+",
+        type: "One-time",
+        description:
+          "Professional and responsive business websites designed to establish your online presence.",
+        features: [
+          "Responsive Website Design",
+          "Up to 5 Pages",
+          "Modern UI Design",
+          "Contact Form Integration",
+          "Basic SEO Setup",
+          "Mobile-Friendly Layout",
+          "Website Deployment",
+        ],
+      },
+      {
+        name: "MERN Stack Development",
+        price: "₹30,000+",
+        type: "One-time",
+        popular: true,
+        description:
+          "Dynamic and scalable web applications developed using MongoDB, Express.js, React.js and Node.js.",
+        features: [
+          "React.js Frontend",
+          "Node.js & Express.js Backend",
+          "MongoDB Database",
+          "REST API Integration",
+          "User Authentication",
+          "Admin Dashboard",
+          "Responsive Design",
+        ],
+      },
+      {
+        name: "Custom Web Applications",
+        price: "₹40,000+",
+        type: "One-time",
+        description:
+          "Custom-built web applications designed around your business requirements and workflows.",
+        features: [
+          "Custom Application Development",
+          "Frontend & Backend Development",
+          "Database Integration",
+          "API Development",
+          "Authentication & Authorization",
+          "Admin Panel",
+          "Deployment & Setup",
+        ],
+      },
+    ],
+  },
+  {
+    title: "Data Analytics & MIS",
+    description:
+      "Transform your business data into meaningful reports, dashboards and actionable insights.",
+    icon: HiOutlineChartBar,
+    services: [
+      {
+        name: "Data Analysis",
+        price: "₹8,000+",
+        type: "Project-based",
+        description:
+          "Organize, clean and analyze business data to identify useful trends and insights.",
+        features: [
+          "Data Cleaning",
+          "Data Organization",
+          "Excel Analysis",
+          "Data Validation",
+          "Trend Analysis",
+          "Summary Reports",
+        ],
+      },
+      {
+        name: "MIS & Business Reporting",
+        price: "₹5,000+",
+        type: "Project-based",
+        popular: true,
+        description:
+          "Structured MIS reports that help businesses monitor daily operations and performance.",
+        features: [
+          "Daily MIS Reports",
+          "Monthly MIS Reports",
+          "Excel Formulas",
+          "VLOOKUP & XLOOKUP",
+          "Pivot Tables",
+          "Automated Reporting",
+          "Data Reconciliation",
+        ],
+      },
+      {
+        name: "Dashboards & Data Visualization",
+        price: "₹10,000+",
+        type: "Project-based",
+        description:
+          "Interactive dashboards that present important business information in an easy-to-understand format.",
+        features: [
+          "Interactive Dashboards",
+          "KPI Tracking",
+          "Data Visualization",
+          "Charts & Graphs",
+          "Performance Reports",
+          "Business Insights",
+        ],
+      },
+    ],
+  },
+  {
+    title: "E-Commerce Development",
+    description:
+      "Build a professional online store with product management and smooth shopping experiences.",
+    icon: HiOutlineShoppingCart,
+    services: [
+      {
+        name: "Basic E-Commerce",
+        price: "₹25,000+",
+        type: "One-time",
+        description:
+          "A professional online store with essential shopping and product browsing features.",
+        features: [
+          "Responsive E-Commerce Website",
+          "Product Listing",
+          "Product Categories",
+          "Shopping Cart",
+          "Contact Integration",
+          "Basic Admin Management",
+          "Deployment",
+        ],
+      },
+      {
+        name: "Advanced E-Commerce",
+        price: "₹40,000+",
+        type: "One-time",
+        popular: true,
+        description:
+          "A feature-rich online shopping platform with customer accounts and order management.",
+        features: [
+          "Everything in Basic",
+          "User Registration & Login",
+          "Order Management",
+          "Payment Gateway Integration",
+          "Product Management",
+          "Admin Dashboard",
+          "Order Tracking",
+        ],
+      },
+      {
+        name: "Custom E-Commerce",
+        price: "₹60,000+",
+        type: "One-time",
+        description:
+          "A customized e-commerce solution with advanced functionality based on your business model.",
+        features: [
+          "Custom Store Development",
+          "Advanced Product Management",
+          "Secure Authentication",
+          "Payment Integration",
+          "Inventory Management",
+          "Advanced Admin Panel",
+          "Custom Business Features",
+        ],
+      },
+    ],
+  },
+  {
+    title: "UI/UX Design",
+    description:
+      "Create attractive, user-friendly and consistent digital experiences for your customers.",
+    icon: HiOutlinePaintBrush,
+    services: [
+      {
+        name: "Landing Page UI",
+        price: "₹5,000+",
+        type: "One-time",
+        description:
+          "A modern landing page design focused on presenting your services and generating enquiries.",
+        features: [
+          "Modern Landing Page",
+          "Custom Layout",
+          "Responsive Design",
+          "Color & Typography",
+          "Call-to-Action Sections",
+          "User-Friendly Design",
+        ],
+      },
+      {
+        name: "Website UI/UX",
+        price: "₹10,000+",
+        type: "One-time",
+        popular: true,
+        description:
+          "Complete website design focused on usability, visual consistency and customer experience.",
+        features: [
+          "Complete Website Design",
+          "Modern UI Components",
+          "Responsive Layout",
+          "Consistent Typography",
+          "User-Friendly Navigation",
+          "Multiple Page Designs",
+        ],
+      },
+      {
+        name: "Web Application UI/UX",
+        price: "₹15,000+",
+        type: "One-time",
+        description:
+          "Professional application interfaces for dashboards, portals and business management systems.",
+        features: [
+          "Dashboard UI Design",
+          "Application Layout",
+          "Data Table Design",
+          "Forms & Components",
+          "Navigation Design",
+          "Responsive Interface",
+        ],
+      },
+    ],
+  },
+  {
+    title: "SEO & Digital Marketing",
+    description:
+      "Improve your online visibility and help potential customers discover your business.",
+    icon: HiOutlineMagnifyingGlass,
+    services: [
+      {
+        name: "Basic SEO",
+        price: "₹5,000+",
+        type: "Per month",
+        description:
+          "Essential SEO improvements to help your website become more search-engine friendly.",
+        features: [
+          "Website SEO Audit",
+          "Keyword Research",
+          "On-Page SEO",
+          "Meta Title & Description",
+          "Image Optimization",
+          "Basic SEO Reporting",
+        ],
+      },
+      {
+        name: "Local SEO",
+        price: "₹7,000+",
+        type: "Per month",
+        popular: true,
+        description:
+          "Improve your business visibility in local searches and help nearby customers find you.",
+        features: [
+          "Google Business Profile Optimization",
+          "Local Keyword Research",
+          "Local SEO Setup",
+          "Business Information Optimization",
+          "Local Visibility Improvement",
+          "Performance Reporting",
+        ],
+      },
+      {
+        name: "SEO + Digital Marketing",
+        price: "₹12,000+",
+        type: "Per month",
+        description:
+          "A combined digital growth solution covering search optimization and online marketing.",
+        features: [
+          "Complete SEO Strategy",
+          "Keyword Research",
+          "On-Page SEO",
+          "Content Optimization",
+          "Social Media Support",
+          "Digital Marketing Strategy",
+          "Monthly Performance Reports",
+        ],
+      },
+    ],
+  },
+];
+
+const costFactors = [
+  {
+    title: "Project Complexity",
+    description:
+      "The number of features, integrations and technical requirements affects the overall project cost.",
+  },
+  {
+    title: "Design Requirements",
+    description:
+      "Custom UI/UX, animations and unique layouts may require additional design and development effort.",
+  },
+  {
+    title: "Functionality",
+    description:
+      "Advanced features such as authentication, dashboards, payment gateways and APIs influence pricing.",
+  },
+  {
+    title: "Timeline & Support",
+    description:
+      "Project deadlines, maintenance requirements and ongoing support are considered while preparing a quote.",
+  },
+];
+
+const faqs = [
+  {
+    question: "How much does a website cost?",
+    answer:
+      "Website pricing depends on the number of pages, design requirements and functionality. Our website development services start from ₹15,000.",
+  },
+  {
+    question: "How long does it take to complete a project?",
+    answer:
+      "The timeline depends on project size and complexity. A basic website may take a few weeks, while larger web applications can require more development time.",
+  },
+  {
+    question: "Do you provide custom pricing?",
+    answer:
+      "Yes. We provide customized quotations based on your project requirements, features, technology and expected timeline.",
+  },
+  {
+    question: "Do you provide website maintenance?",
+    answer:
+      "Yes. Website maintenance and support can be discussed based on your website requirements and ongoing support needs.",
+  },
+  {
+    question: "Can I request additional features later?",
+    answer:
+      "Yes. Additional features and improvements can be planned and implemented according to your project requirements.",
+  },
+  {
+    question: "How can I get a project quotation?",
+    answer:
+      "You can contact us through our Contact page and share your project details. We will review your requirements and discuss the next steps.",
+  },
+];
+
 const Pricing = () => {
-  const serviceCategories = [
-    {
-      category: "Web Development",
-      icon: HiOutlineCodeBracket,
-      description:
-        "Modern websites and powerful web applications built around your business requirements.",
-      services: [
-        {
-          name: "Modern Website Development",
-          price: "₹15,000+",
-          type: "One-time",
-          description:
-            "Professional and responsive websites for businesses, companies and service providers.",
-          features: [
-            "Professional Business Website",
-            "Responsive Design",
-            "Mobile & Desktop Optimization",
-            "Contact Forms",
-            "Basic SEO Setup",
-            "Social Media Integration",
-            "Deployment Support",
-          ],
-        },
-        {
-          name: "MERN Stack Development",
-          price: "₹30,000+",
-          type: "One-time",
-          popular: true,
-          description:
-            "Full-stack web applications using MongoDB, Express.js, React.js and Node.js.",
-          features: [
-            "React.js Frontend",
-            "Node.js & Express Backend",
-            "MongoDB Database",
-            "REST API Development",
-            "JWT Authentication",
-            "Role-Based Access",
-            "Admin Dashboard",
-            "Deployment Support",
-          ],
-        },
-        {
-          name: "Custom Web Applications",
-          price: "₹40,000+",
-          type: "One-time",
-          description:
-            "Custom business applications designed around your workflow and requirements.",
-          features: [
-            "Custom Business Features",
-            "Database Integration",
-            "Admin Dashboard",
-            "User Authentication",
-            "Role-Based Access",
-            "REST APIs",
-            "Custom Reports",
-            "Technical Support",
-          ],
-        },
-      ],
-    },
-
-    {
-      category: "Data Analytics & MIS",
-      icon: HiOutlineChartBar,
-      description:
-        "Turn your business data into meaningful insights, reports and easy-to-understand dashboards.",
-      services: [
-        {
-          name: "Data Analysis",
-          price: "₹8,000+",
-          type: "Project-based",
-          description:
-            "Analyze business data to identify trends, performance and useful insights.",
-          features: [
-            "Data Cleaning",
-            "Data Analysis",
-            "Business Insights",
-            "Performance Analysis",
-            "Excel Data Analysis",
-            "Summary Reports",
-            "Trend Analysis",
-          ],
-        },
-        {
-          name: "MIS & Business Reporting",
-          price: "₹5,000+",
-          type: "Project-based",
-          popular: true,
-          description:
-            "Professional MIS reports that help businesses monitor operations and performance.",
-          features: [
-            "MIS Reports",
-            "Excel Reports",
-            "Pivot Tables",
-            "VLOOKUP / HLOOKUP",
-            "Data Consolidation",
-            "Management Reports",
-            "Performance Reports",
-          ],
-        },
-        {
-          name: "Dashboards & Data Visualization",
-          price: "₹10,000+",
-          type: "Project-based",
-          description:
-            "Clear and interactive dashboards to monitor important business metrics.",
-          features: [
-            "Interactive Dashboards",
-            "Charts & Graphs",
-            "KPI Tracking",
-            "Business Metrics",
-            "Data Visualization",
-            "Performance Tracking",
-            "Management Dashboard",
-          ],
-        },
-      ],
-    },
-
-    {
-      category: "E-Commerce Development",
-      icon: HiOutlineShoppingCart,
-      description:
-        "Professional online stores designed to help businesses sell products and manage orders online.",
-      services: [
-        {
-          name: "Basic E-Commerce",
-          price: "₹25,000+",
-          type: "One-time",
-          description:
-            "A professional online store with essential e-commerce features.",
-          features: [
-            "Product Listing",
-            "Product Categories",
-            "Shopping Cart",
-            "Responsive Design",
-            "Order Enquiry",
-            "Basic Admin Features",
-            "Deployment Support",
-          ],
-        },
-        {
-          name: "Advanced E-Commerce",
-          price: "₹40,000+",
-          type: "One-time",
-          popular: true,
-          description:
-            "Complete e-commerce solution with advanced business and customer features.",
-          features: [
-            "Product Management",
-            "Shopping Cart",
-            "User Authentication",
-            "Order Management",
-            "Payment Integration",
-            "Admin Dashboard",
-            "Customer Management",
-            "Inventory Support",
-          ],
-        },
-        {
-          name: "Custom E-Commerce",
-          price: "₹60,000+",
-          type: "One-time",
-          description:
-            "Advanced e-commerce platforms with custom workflows and business functionality.",
-          features: [
-            "Custom E-Commerce Features",
-            "Advanced Admin Panel",
-            "Payment Integration",
-            "Inventory Management",
-            "Customer Management",
-            "Order Management",
-            "Custom Business Workflow",
-            "Scalable Architecture",
-          ],
-        },
-      ],
-    },
-
-    {
-      category: "UI/UX Design",
-      icon: HiOutlinePaintBrush,
-      description:
-        "Clean, modern and user-friendly interfaces designed for websites and web applications.",
-      services: [
-        {
-          name: "Landing Page UI",
-          price: "₹5,000+",
-          type: "One-time",
-          description:
-            "Modern landing page design focused on presentation, usability and conversions.",
-          features: [
-            "Modern Layout",
-            "Responsive Design",
-            "Mobile UI",
-            "CTA Sections",
-            "Professional Typography",
-            "Clean Visual Design",
-          ],
-        },
-        {
-          name: "Website UI/UX",
-          price: "₹10,000+",
-          type: "One-time",
-          popular: true,
-          description:
-            "Complete website UI/UX designed for a professional and engaging user experience.",
-          features: [
-            "Complete Website Design",
-            "Responsive UI",
-            "User Experience Design",
-            "Page Layouts",
-            "Modern Components",
-            "Design Consistency",
-            "User-Friendly Navigation",
-          ],
-        },
-        {
-          name: "Web Application UI/UX",
-          price: "₹15,000+",
-          type: "One-time",
-          description:
-            "Professional interfaces for dashboards, portals and custom web applications.",
-          features: [
-            "Dashboard UI",
-            "Web App Screens",
-            "User Flow",
-            "Responsive Design",
-            "Reusable Components",
-            "Modern Interface",
-            "Business-Focused UX",
-          ],
-        },
-      ],
-    },
-
-    {
-      category: "SEO & Digital Marketing",
-      icon: HiOutlineMagnifyingGlass,
-      description:
-        "Improve your online visibility and help your business reach more potential customers.",
-      services: [
-        {
-          name: "Basic SEO",
-          price: "₹5,000+",
-          type: "Per Month",
-          description:
-            "Essential SEO services to improve your website's search engine visibility.",
-          features: [
-            "Website SEO Audit",
-            "Keyword Research",
-            "On-Page SEO",
-            "Meta Optimization",
-            "Basic Technical SEO",
-            "Monthly Report",
-          ],
-        },
-        {
-          name: "Local SEO",
-          price: "₹7,000+",
-          type: "Per Month",
-          popular: true,
-          description:
-            "Improve your local search visibility and help nearby customers discover your business.",
-          features: [
-            "Google Business Profile Support",
-            "Local Keyword Research",
-            "On-Page SEO",
-            "Local Optimization",
-            "Business Listings",
-            "Monthly Reporting",
-          ],
-        },
-        {
-          name: "SEO + Digital Marketing",
-          price: "₹12,000+",
-          type: "Per Month",
-          description:
-            "A broader digital marketing solution for businesses looking to grow their online presence.",
-          features: [
-            "Complete SEO",
-            "Local SEO",
-            "Content Strategy",
-            "Social Media Support",
-            "Google Business Profile",
-            "Online Visibility",
-            "Performance Reports",
-          ],
-        },
-      ],
-    },
-  ];
-
   return (
-    <main className="bg-white text-gray-900">
+    <div className="overflow-hidden bg-white">
 
-      {/* ================= HERO ================= */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-orange-50">
-        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8 lg:py-28">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="mx-auto max-w-4xl text-center"
-          >
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-orange-500" />
-              SIMPLE & TRANSPARENT PRICING
-            </div>
-
-            <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
-              Choose The Right
-              <span className="text-orange-500"> Digital Solution</span>
-            </h1>
-
-            <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-gray-600">
-              Flexible pricing for websites, web applications, data analytics,
-              e-commerce, UI/UX design and digital marketing solutions.
-            </p>
-          </motion.div>
+      {/* Hero Section */}
+      <section className="relative bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 px-4 py-24 text-white sm:py-28">
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute -left-20 top-10 h-72 w-72 rounded-full bg-blue-500/20 blur-3xl" />
+          <div className="absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-orange-500/10 blur-3xl" />
         </div>
-      </section>
 
-      {/* ================= ALL SERVICES & PRICING ================= */}
-      <section className="py-20">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
+          className="relative mx-auto max-w-4xl text-center"
+        >
+          <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-400/10 px-5 py-2 text-sm font-semibold text-blue-200">
+            <HiOutlineSparkles />
+            Transparent & Flexible Pricing
+          </span>
 
-          {serviceCategories.map((category, categoryIndex) => {
-            const CategoryIcon = category.icon;
+          <h1 className="mb-6 text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+            Simple Pricing for
+            <span className="block text-blue-400">
+              Powerful Digital Solutions
+            </span>
+          </h1>
 
-            return (
-              <motion.div
-                key={category.category}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className="mb-24 last:mb-0"
-              >
-
-                {/* CATEGORY HEADER */}
-                <div className="mx-auto mb-10 max-w-3xl text-center">
-
-                  <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-2xl text-blue-600">
-                    <CategoryIcon />
-                  </div>
-
-                  <p className="text-sm font-bold uppercase tracking-widest text-blue-600">
-                    {String(categoryIndex + 1).padStart(2, "0")} / SERVICES
-                  </p>
-
-                  <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
-                    {category.category}
-                  </h2>
-
-                  <p className="mt-4 leading-8 text-gray-600">
-                    {category.description}
-                  </p>
-                </div>
-
-                {/* SERVICE CARDS */}
-                <div className="grid gap-8 lg:grid-cols-3">
-
-                  {category.services.map((service, index) => (
-                    <motion.div
-                      key={service.name}
-                      initial={{ opacity: 0, y: 25 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{
-                        duration: 0.5,
-                        delay: index * 0.1,
-                      }}
-                      whileHover={{ y: -8 }}
-                      className={`relative flex flex-col rounded-3xl border bg-white p-8 shadow-sm transition duration-300 hover:shadow-xl ${
-                        service.popular
-                          ? "border-orange-400 shadow-lg"
-                          : "border-gray-200"
-                      }`}
-                    >
-
-                      {/* POPULAR */}
-                      {service.popular && (
-                        <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-                          <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-orange-500 px-5 py-2 text-sm font-bold text-white shadow-lg">
-                            <HiOutlineSparkles />
-                            Most Popular
-                          </span>
-                        </div>
-                      )}
-
-                      {/* SERVICE NAME */}
-                      <h3 className="text-2xl font-bold text-gray-900">
-                        {service.name}
-                      </h3>
-
-                      {/* DESCRIPTION */}
-                      <p className="mt-3 min-h-[80px] leading-7 text-gray-600">
-                        {service.description}
-                      </p>
-
-                      {/* PRICE */}
-                      <div className="mt-6">
-                        <span className="text-4xl font-extrabold text-orange-500">
-                          {service.price}
-                        </span>
-
-                        <p className="mt-1 text-sm font-medium text-gray-500">
-                          {service.type}
-                        </p>
-                      </div>
-
-                      {/* DIVIDER */}
-                      <div className="my-7 border-t border-gray-200" />
-
-                      {/* FEATURES */}
-                      <ul className="flex-1 space-y-4">
-                        {service.features.map((feature) => (
-                          <li
-                            key={feature}
-                            className="flex items-start gap-3"
-                          >
-                            <HiOutlineCheckCircle className="mt-0.5 shrink-0 text-xl text-blue-600" />
-
-                            <span className="text-sm leading-6 text-gray-700">
-                              {feature}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      {/* BUTTON */}
-                      <Link
-                        to="/contact"
-                        className={`mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3.5 font-semibold transition ${
-                          service.popular
-                            ? "bg-blue-600 text-white hover:bg-orange-500"
-                            : "border border-gray-300 bg-white text-gray-900 hover:border-orange-500 hover:text-orange-500"
-                        }`}
-                      >
-                        Get Started
-                        <HiOutlineArrowRight className="text-xl" />
-                      </Link>
-                    </motion.div>
-                  ))}
-
-                </div>
-              </motion.div>
-            );
-          })}
-
-        </div>
-      </section>
-
-      {/* ================= CUSTOM PRICING ================= */}
-      <section className="bg-gray-50 py-20">
-        <div className="mx-auto max-w-5xl px-6 text-center lg:px-8">
-
-          <p className="font-semibold text-orange-500">
-            NEED SOMETHING CUSTOM?
+          <p className="mx-auto max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
+            Explore our services and choose the right solution for your
+            business. We offer flexible pricing based on your goals,
+            requirements and project scope.
           </p>
 
-          <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
-            Let's Build A Solution Around Your Requirements
+          <div className="mt-9 flex flex-wrap justify-center gap-4">
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-7 py-3.5 font-semibold text-white transition hover:bg-blue-700"
+            >
+              Get a Free Quote
+              <HiOutlineArrowRight />
+            </Link>
+
+            <Link
+              to="/services"
+              className="rounded-lg border border-white/30 px-7 py-3.5 font-semibold text-white transition hover:bg-white/10"
+            >
+              Explore Services
+            </Link>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* Pricing Categories */}
+      <section className="px-4 py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl">
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.1 }}
+            transition={{ duration: 0.6 }}
+            className="mx-auto mb-16 max-w-3xl text-center"
+          >
+            <span className="text-sm font-bold uppercase tracking-widest text-blue-600">
+              Our Pricing Plans
+            </span>
+
+            <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">
+              Services & Pricing
+            </h2>
+
+            <p className="mt-5 leading-8 text-slate-600">
+              Choose from our range of digital services. Every project is
+              different, so final pricing may vary depending on your
+              requirements.
+            </p>
+          </motion.div>
+
+          <div className="space-y-24">
+            {serviceCategories.map((category, categoryIndex) => {
+              const CategoryIcon = category.icon;
+
+              return (
+                <motion.div
+                  key={category.title}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: false, amount: 0.1 }}
+                  transition={{ duration: 0.6 }}
+                  className="mb-24"
+                >
+                  {/* Category Heading */}
+                  <div className="mb-10 flex flex-col items-center text-center">
+                    <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-3xl text-blue-600">
+                      <CategoryIcon />
+                    </div>
+
+                    <span className="text-sm font-bold uppercase tracking-widest text-blue-600">
+                      Category 0{categoryIndex + 1}
+                    </span>
+
+                    <h3 className="mt-2 text-2xl font-bold text-slate-900 sm:text-3xl">
+                      {category.title}
+                    </h3>
+
+                    <p className="mt-3 max-w-2xl leading-7 text-slate-600">
+                      {category.description}
+                    </p>
+                  </div>
+
+                  {/* Service Cards */}
+                  <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+                    {category.services.map((service, index) => (
+                      <motion.div
+                        key={service.name}
+                        initial={{ opacity: 0, y: 25 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: false, amount: 0.1 }}
+                        transition={{
+                          duration: 0.5,
+                          delay: index * 0.1,
+                        }}
+                        whileHover={{ y: -8 }}
+                        className={`relative flex flex-col rounded-2xl border bg-white p-7 shadow-sm transition-shadow hover:shadow-xl ${
+                          service.popular
+                            ? "border-blue-500 shadow-lg"
+                            : "border-slate-200"
+                        }`}
+                      >
+                        {service.popular && (
+                          <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-blue-600 px-5 py-1.5 text-xs font-bold text-white shadow-md">
+                            MOST POPULAR
+                          </span>
+                        )}
+
+                        <div className="mb-5">
+                          <h4 className="text-xl font-bold text-slate-900">
+                            {service.name}
+                          </h4>
+
+                          <p className="mt-3 min-h-20 text-sm leading-7 text-slate-600">
+                            {service.description}
+                          </p>
+                        </div>
+
+                        <div className="mb-6 border-b border-slate-100 pb-6">
+                          <div className="flex items-baseline gap-2">
+                            <span className="text-3xl font-extrabold text-blue-700">
+                              {service.price}
+                            </span>
+                          </div>
+
+                          <span className="mt-1 block text-sm text-slate-500">
+                            {service.type}
+                          </span>
+                        </div>
+
+                        <div className="flex-1">
+                          <h5 className="mb-4 font-semibold text-slate-900">
+                            What's Included:
+                          </h5>
+
+                          <ul className="space-y-3">
+                            {service.features.map((feature) => (
+                              <li
+                                key={feature}
+                                className="flex items-start gap-3 text-sm text-slate-600"
+                              >
+                                <HiOutlineCheckCircle className="mt-0.5 shrink-0 text-lg text-green-500" />
+                                <span>{feature}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        <Link
+                          to="/contact"
+                          className="mt-8 flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-5 py-3 font-semibold text-white transition hover:bg-blue-600"
+                        >
+                          Get Started
+                          <HiOutlineArrowRight />
+                        </Link>
+                      </motion.div>
+                    ))}
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Custom Pricing */}
+      <section className="bg-slate-50 px-4 py-20">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{ duration: 0.6 }}
+          className="mx-auto max-w-5xl rounded-3xl bg-gradient-to-r from-blue-700 to-blue-900 px-7 py-12 text-center text-white shadow-xl sm:px-12 sm:py-16"
+        >
+          <HiOutlineSparkles className="mx-auto mb-5 text-5xl text-blue-200" />
+
+          <h2 className="text-3xl font-bold sm:text-4xl">
+            Need a Custom Solution?
           </h2>
 
-          <p className="mx-auto mt-5 max-w-3xl leading-8 text-gray-600">
-            Every business is different. If you need a custom website,
-            web application, e-commerce platform, data dashboard, MIS
-            reporting system, UI/UX design or digital marketing solution,
-            we can create a package based on your requirements.
+          <p className="mx-auto mt-5 max-w-2xl leading-8 text-blue-100">
+            Have a unique idea or specific business requirement? Let's discuss
+            your project and create a solution that fits your goals and budget.
           </p>
 
           <Link
             to="/contact"
-            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-7 py-3.5 font-bold text-white shadow-lg transition hover:bg-orange-500"
+            className="mt-8 inline-flex items-center gap-2 rounded-lg bg-white px-7 py-3.5 font-bold text-blue-700 transition hover:bg-blue-50"
           >
             Discuss Your Project
-            <HiOutlineArrowRight className="text-xl" />
+            <HiOutlineArrowRight />
           </Link>
-
-        </div>
+        </motion.div>
       </section>
 
-      {/* ================= WHAT AFFECTS PRICE ================= */}
-      <section className="py-20">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      {/* Cost Factors */}
+      <section className="px-4 py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl">
 
-          <div className="mx-auto max-w-3xl text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.15 }}
+            transition={{ duration: 0.6 }}
+            className="mx-auto mb-14 max-w-3xl text-center"
+          >
+            <span className="text-sm font-bold uppercase tracking-widest text-blue-600">
+              Project Estimation
+            </span>
 
-            <p className="font-semibold text-orange-500">
-              PROJECT COST
-            </p>
-
-            <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">
               What Determines Your Project Cost?
             </h2>
 
-            <p className="mt-5 leading-8 text-gray-600">
-              The final project cost depends on the features, complexity,
-              design and requirements of your business solution.
+            <p className="mt-5 leading-8 text-slate-600">
+              We consider several factors before preparing a project
+              quotation, ensuring that the solution matches your actual needs.
             </p>
+          </motion.div>
 
-          </div>
-
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-
-            {[
-              "Number of Pages & Features",
-              "UI/UX Design Requirements",
-              "Custom Functionality",
-              "Database & API Integration",
-              "Admin Dashboard & User Roles",
-              "E-Commerce & Payment Integration",
-              "Data Analysis & Reporting Requirements",
-              "SEO & Digital Marketing Requirements",
-              "Third-Party Services & Integrations",
-            ].map((item) => (
-              <div
-                key={item}
-                className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-md"
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {costFactors.map((factor, index) => (
+              <motion.div
+                key={factor.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.15 }}
+                transition={{
+                  duration: 0.5,
+                  delay: (index % 3) * 0.08,
+                }}
+                className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-2 hover:shadow-lg"
               >
-                <HiOutlineCheckCircle className="text-2xl text-blue-600" />
+                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-xl font-bold text-blue-600">
+                  0{index + 1}
+                </div>
 
-                <h3 className="mt-4 font-bold text-gray-900">
-                  {item}
+                <h3 className="mb-3 text-lg font-bold text-slate-900">
+                  {factor.title}
                 </h3>
-              </div>
-            ))}
 
+                <p className="text-sm leading-7 text-slate-600">
+                  {factor.description}
+                </p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ================= FAQ ================= */}
-      <section className="bg-gray-950 py-20 text-white">
-        <div className="mx-auto max-w-4xl px-6 lg:px-8">
+      {/* FAQ Section */}
+      <section className="bg-slate-950 px-4 py-20 text-white sm:py-24">
+        <div className="mx-auto max-w-4xl">
 
-          <div className="text-center">
-
-            <p className="font-semibold text-orange-400">
-              PRICING FAQ
-            </p>
+          <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.15 }}
+            transition={{ duration: 0.6 }}
+            className="mb-14 text-center"
+          >
+            <span className="text-sm font-bold uppercase tracking-widest text-blue-400">
+              FAQs
+            </span>
 
             <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
               Frequently Asked Questions
             </h2>
 
-          </div>
+            <p className="mt-5 leading-8 text-slate-400">
+              Find answers to common questions about our services, pricing
+              and project process.
+            </p>
+          </motion.div>
 
-          <div className="mt-12 space-y-5">
+          <div className="space-y-5">
+            {faqs.map((faq, index) => (
+              <motion.div
+                key={faq.question}
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.15 }}
+                transition={{
+                  duration: 0.5,
+                  delay: (index % 2) * 0.08,
+                }}
+                className="rounded-xl border border-slate-700 bg-slate-900 p-6 transition hover:border-blue-500 sm:p-7"
+              >
+                <h3 className="mb-3 flex items-start gap-3 text-lg font-semibold text-white">
+                  <span className="text-blue-400">Q.</span>
+                  {faq.question}
+                </h3>
 
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-              <h3 className="text-lg font-bold">
-                Are these fixed prices?
-              </h3>
-
-              <p className="mt-3 leading-7 text-gray-400">
-                These are starting prices. The final cost depends on
-                your project requirements, features, design and
-                development complexity.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-              <h3 className="text-lg font-bold">
-                Can you create a custom package?
-              </h3>
-
-              <p className="mt-3 leading-7 text-gray-400">
-                Yes. We can create a custom package based on your
-                business requirements, project scope and budget.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-              <h3 className="text-lg font-bold">
-                Do you provide maintenance and support?
-              </h3>
-
-              <p className="mt-3 leading-7 text-gray-400">
-                Yes. Ongoing maintenance, updates, bug fixing and
-                technical support can be provided according to
-                the project requirements.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-              <h3 className="text-lg font-bold">
-                Do you provide data analysis and MIS services?
-              </h3>
-
-              <p className="mt-3 leading-7 text-gray-400">
-                Yes. We provide data analysis, MIS reporting,
-                Excel-based reporting, business dashboards and
-                data visualization solutions.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-              <h3 className="text-lg font-bold">
-                Can you build an e-commerce website?
-              </h3>
-
-              <p className="mt-3 leading-7 text-gray-400">
-                Yes. We can build basic, advanced and custom
-                e-commerce solutions with product management,
-                order management, payment integration and
-                administrative features.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-              <h3 className="text-lg font-bold">
-                How do I get a project quotation?
-              </h3>
-
-              <p className="mt-3 leading-7 text-gray-400">
-                Contact us with your requirements. We will
-                understand your needs and provide a suitable
-                solution and quotation.
-              </p>
-            </div>
-
+                <p className="pl-7 leading-8 text-slate-400">
+                  {faq.answer}
+                </p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ================= FINAL CTA ================= */}
-      <section className="bg-gradient-to-r from-blue-600 to-blue-700 py-20 text-white">
-        <div className="mx-auto max-w-4xl px-6 text-center lg:px-8">
-
+      {/* Final CTA */}
+      <section className="bg-gradient-to-r from-blue-700 to-blue-600 px-4 py-20 text-white">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{ duration: 0.6 }}
+          className="mx-auto max-w-4xl text-center"
+        >
           <h2 className="text-3xl font-bold sm:text-4xl">
-            Not Sure Which Service You Need?
+            Ready to Start Your Project?
           </h2>
 
           <p className="mx-auto mt-5 max-w-2xl leading-8 text-blue-100">
-            Tell us what you want to build or improve and we'll
-            help you choose the right solution for your business.
+            Let's turn your ideas into powerful digital solutions. Contact us
+            today to discuss your requirements and get a project quotation.
           </p>
 
           <Link
             to="/contact"
-            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-orange-500 px-7 py-3.5 font-bold text-white shadow-lg transition hover:bg-orange-600"
+            className="mt-8 inline-flex items-center gap-2 rounded-lg bg-white px-8 py-4 font-bold text-blue-700 transition hover:bg-blue-50"
           >
-            Get a Free Quote
-            <HiOutlineArrowRight className="text-xl" />
+            Contact Us Today
+            <HiOutlineArrowRight />
           </Link>
-
-        </div>
+        </motion.div>
       </section>
 
-    </main>
+    </div>
   );
 };
 
