@@ -1,13 +1,72 @@
 
-import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
   FaArrowRight,
   FaCheckCircle,
   FaLaptopCode,
+  FaPaintBrush,
+  FaChartLine,
 } from "react-icons/fa";
 
+const slides = [
+  {
+    number: "01",
+    icon: FaLaptopCode,
+    title: "Full Stack Development",
+    subtitle: "Powerful Web Applications",
+    technologies: ["React.js", "Node.js", "Express", "MongoDB"],
+    features: [
+      "Custom Web Applications",
+      "Secure Backend Systems",
+      "Scalable Solutions",
+    ],
+    bottom: "Building Powerful Digital Products",
+  },
+  {
+    number: "02",
+    icon: FaPaintBrush,
+    title: "Website & UI/UX Design",
+    subtitle: "Modern Digital Experiences",
+    technologies: ["UI/UX", "Responsive", "Modern Design", "Frontend"],
+    features: [
+      "Professional Website Design",
+      "Mobile-Friendly Layouts",
+      "User-Focused Interfaces",
+    ],
+    bottom: "Designing Experiences That Connect",
+  },
+  {
+    number: "03",
+    icon: FaChartLine,
+    title: "SEO & Digital Growth",
+    subtitle: "Grow Your Online Presence",
+    technologies: ["SEO", "Google Business", "Analytics", "Performance"],
+    features: [
+      "Search Engine Optimization",
+      "Google Business Profile",
+      "Website Performance",
+    ],
+    bottom: "Helping Businesses Grow Online",
+  },
+];
+
 const Hero = () => {
+
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % slides.length);
+    }, 4000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const currentSlide = slides[activeSlide];
+  const SlideIcon = currentSlide.icon;
+
   return (
     <section className="bg-slate-50 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 py-20">
@@ -134,91 +193,157 @@ const Hero = () => {
             initial={{ opacity: 0, x: 80 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
-            className="flex justify-center relative"
+            className="relative flex justify-center items-center"
           >
+            {/* Background Decorations */}
 
-            {/* Background Decoration */}
+            <div className="absolute -top-10 right-0 h-64 w-64 rounded-full bg-blue-200/50 blur-3xl" />
 
-            <div className="absolute w-72 h-72 bg-blue-200 rounded-full blur-3xl opacity-40 -top-10 -right-5"></div>
-
-            <div className="absolute w-52 h-52 bg-orange-200 rounded-full blur-3xl opacity-40 bottom-0 -left-5"></div>
+            <div className="absolute -bottom-10 left-0 h-56 w-56 rounded-full bg-orange-200/50 blur-3xl" />
 
             {/* Main Card */}
 
-            <div className="relative bg-white rounded-3xl border border-slate-100 shadow-2xl p-10 w-full max-w-md hover:-translate-y-2 transition-transform duration-500">
+            <div className="relative w-full max-w-sm overflow-hidden rounded-3xl border border-slate-100 bg-white p-6 shadow-2xl">
 
-              {/* Icon */}
+              {/* Animated Content */}
 
-              <div className="bg-gradient-to-br from-blue-600 to-orange-500 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto shadow-lg shadow-blue-200">
+              <div className="relative min-h-[330px]">
 
-                <FaLaptopCode className="text-white text-4xl" />
+                <AnimatePresence mode="wait">
+
+                  <motion.div
+                    key={activeSlide}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -15 }}
+                    transition={{ duration: 0.45 }}
+                  >
+
+                    {/* Icon */}
+
+                    <div className="flex justify-center">
+
+                      <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-orange-500 shadow-lg shadow-blue-200">
+
+                        <SlideIcon className="text-3xl text-white" />
+
+                      </div>
+
+                    </div>
+
+                    {/* Title */}
+
+                    <h3 className="mt-6 text-center text-2xl font-extrabold leading-tight text-slate-900">
+                      {currentSlide.title}
+                    </h3>
+
+                    <p className="mt-2 text-center text-sm font-medium text-slate-500">
+                      {currentSlide.subtitle}
+                    </p>
+
+                    {/* Technologies */}
+
+                    <div className="mt-5 flex flex-wrap justify-center gap-2">
+
+                      {currentSlide.technologies.map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-600"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+
+                    </div>
+
+                    {/* Divider */}
+
+                    <div className="mx-auto mt-6 h-1 w-20 rounded-full bg-gradient-to-r from-blue-600 to-orange-500" />
+
+                    {/* Features */}
+
+                    <div className="mt-5 space-y-3">
+
+                      {currentSlide.features.map((feature) => (
+                        <div
+                          key={feature}
+                          className="flex items-center gap-3"
+                        >
+                          <FaCheckCircle className="shrink-0 text-sm text-orange-500" />
+
+                          <span className="text-sm font-medium text-slate-600">
+                            {feature}
+                          </span>
+
+                        </div>
+                      ))}
+
+                    </div>
+
+                  </motion.div>
+
+                </AnimatePresence>
 
               </div>
 
-              <h3 className="text-3xl font-bold text-center mt-8 text-slate-900">
+              {/* Clients & Projects */}
 
-                Full Stack Development
+              <div className="mt-5 grid grid-cols-2 divide-x divide-slate-200 border-t border-slate-100 pt-5 text-center">
 
-              </h3>
-
-              <p className="text-gray-600 text-center mt-5 font-medium">
-
-                React <span className="text-orange-500">•</span>
-                {" "}Node.js <span className="text-orange-500">•</span>
-                {" "}Express <span className="text-orange-500">•</span>
-                {" "}MongoDB
-
-              </p>
-
-              {/* Divider */}
-
-              <div className="h-1 w-20 rounded-full bg-gradient-to-r from-blue-600 to-orange-500 mx-auto mt-7"></div>
-
-              {/* Stats */}
-
-              <div className="grid grid-cols-2 gap-5 mt-10 text-center">
-
-                <div className="border-r border-gray-200">
-
-                  <h2 className="text-3xl font-bold text-blue-600">
-                    100+
+                <div>
+                  <h2 className="text-3xl font-extrabold text-blue-600">
+                    5+
                   </h2>
 
-                  <p className="text-gray-500 mt-1 font-medium">
-                    Clients
+                  <p className="mt-1 text-sm font-medium text-slate-500">
+                    Happy Clients
                   </p>
-
                 </div>
 
                 <div>
-
-                  <h2 className="text-3xl font-bold text-orange-500">
-                    250+
+                  <h2 className="text-3xl font-extrabold text-orange-500">
+                    10+
                   </h2>
 
-                  <p className="text-gray-500 mt-1 font-medium">
-                    Projects
+                  <p className="mt-1 text-sm font-medium text-slate-500">
+                    Projects Completed
                   </p>
-
                 </div>
 
               </div>
 
               {/* Bottom Label */}
 
-              <div className="mt-9 bg-slate-50 rounded-xl p-4 text-center border border-slate-100">
+              <div className="mt-5 rounded-xl border border-slate-100 bg-slate-50 p-3 text-center">
 
-                <p className="text-sm font-semibold text-slate-700">
-                  <span className="text-orange-500">●</span>
-                  {" "}Building Digital Experiences That Matter
+                <p className="text-xs font-semibold text-slate-700">
+                  <span className="mr-2 text-orange-500">●</span>
+                  {currentSlide.bottom}
                 </p>
+
+              </div>
+
+              {/* Slider Indicators */}
+
+              <div className="mt-5 flex justify-center gap-2">
+
+                {slides.map((slide, index) => (
+                  <button
+                    key={slide.number}
+                    onClick={() => setActiveSlide(index)}
+                    aria-label={`Show slide ${index + 1}`}
+                    className={`h-2.5 rounded-full transition-all duration-500 ${activeSlide === index
+                        ? "w-8 bg-orange-500"
+                        : "w-2.5 bg-slate-300 hover:bg-blue-500"
+                      }`}
+                  />
+                ))}
 
               </div>
 
             </div>
 
           </motion.div>
-
         </div>
 
       </div>
