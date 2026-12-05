@@ -1,4 +1,7 @@
+
+import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+
 import {
   FaFacebookF,
   FaInstagram,
@@ -6,16 +9,39 @@ import {
   FaGithub,
 } from "react-icons/fa";
 
+const footerReveal = {
+  hidden: {
+    opacity: 0,
+    y: 25,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: "easeOut",
+    },
+  },
+};
+
 const Footer = () => {
   return (
     <footer className="bg-slate-950 text-white">
 
-      {/* Main Footer */}
-      <div className="max-w-7xl mx-auto px-6 py-16">
+      {/* MAIN FOOTER */}
+
+      <div className="mx-auto max-w-7xl px-6 py-16">
+
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
 
-          {/* Brand */}
-          <div>
+          {/* BRAND */}
+
+          <motion.div
+            variants={footerReveal}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false, amount: 0.1 }}
+          >
             <Link
               to="/"
               className="text-3xl font-bold tracking-tight"
@@ -28,121 +54,98 @@ const Footer = () => {
               solutions that help businesses grow online.
             </p>
 
-            {/* Social Media */}
+            {/* SOCIAL MEDIA */}
+
             <div className="mt-7 flex gap-3">
 
-              <a
-                href="#"
-                aria-label="Facebook"
-                className="flex h-10 w-10 items-center justify-center
-                rounded-xl bg-white/5 text-slate-400
-                transition duration-300 hover:bg-blue-600
-                hover:text-white"
-              >
-                <FaFacebookF />
-              </a>
+              {[
+                {
+                  icon: FaFacebookF,
+                  label: "Facebook",
+                },
+                {
+                  icon: FaInstagram,
+                  label: "Instagram",
+                },
+                {
+                  icon: FaLinkedinIn,
+                  label: "LinkedIn",
+                },
+                {
+                  icon: FaGithub,
+                  label: "GitHub",
+                },
+              ].map((social, index) => {
+                const SocialIcon = social.icon;
 
-              <a
-                href="#"
-                aria-label="Instagram"
-                className="flex h-10 w-10 items-center justify-center
-                rounded-xl bg-white/5 text-slate-400
-                transition duration-300 hover:bg-blue-600
-                hover:text-white"
-              >
-                <FaInstagram />
-              </a>
-
-              <a
-                href="#"
-                aria-label="LinkedIn"
-                className="flex h-10 w-10 items-center justify-center
-                rounded-xl bg-white/5 text-slate-400
-                transition duration-300 hover:bg-blue-600
-                hover:text-white"
-              >
-                <FaLinkedinIn />
-              </a>
-
-              <a
-                href="#"
-                aria-label="GitHub"
-                className="flex h-10 w-10 items-center justify-center
-                rounded-xl bg-white/5 text-slate-400
-                transition duration-300 hover:bg-blue-600
-                hover:text-white"
-              >
-                <FaGithub />
-              </a>
+                return (
+                  <motion.a
+                    key={social.label}
+                    href="#"
+                    aria-label={social.label}
+                    initial={{ opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: false, amount: 0.1 }}
+                    transition={{
+                      duration: 0.4,
+                      delay: index * 0.08,
+                    }}
+                    whileHover={{ y: -4 }}
+                    className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 text-slate-400 transition duration-300 hover:bg-blue-600 hover:text-white"
+                  >
+                    <SocialIcon />
+                  </motion.a>
+                );
+              })}
 
             </div>
-          </div>
+          </motion.div>
 
-          {/* Quick Links */}
-          <div>
+          {/* QUICK LINKS */}
+
+          <motion.div
+            variants={footerReveal}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false, amount: 0.1 }}
+            transition={{ delay: 0.1 }}
+          >
             <h3 className="text-lg font-semibold">
               Quick Links
             </h3>
 
             <ul className="mt-5 space-y-3">
-              <li>
-                <Link
-                  to="/"
-                  className="text-sm text-slate-400 transition hover:text-[#F47A20]"
-                >
-                  Home
-                </Link>
-              </li>
 
-              <li>
-                <Link
-                  to="/about"
-                  className="text-sm text-slate-400 transition hover:text-[#F47A20]"
-                >
-                  About
-                </Link>
-              </li>
+              {[
+                { name: "Home", path: "/" },
+                { name: "About", path: "/about" },
+                { name: "Services", path: "/services" },
+                { name: "Portfolio", path: "/portfolio" },
+                { name: "Pricing", path: "/pricing" },
+                { name: "Contact", path: "/contact" },
+              ].map((item) => (
+                <li key={item.name}>
+                  <Link
+                    to={item.path}
+                    className="text-sm text-slate-400 transition hover:text-[#F47A20]"
+                  >
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
 
-              <li>
-                <Link
-                  to="/services"
-                  className="text-sm text-slate-400 transition hover:text-[#F47A20]"
-                >
-                  Services
-                </Link>
-              </li>
-
-              <li>
-                <Link
-                  to="/portfolio"
-                  className="text-sm text-slate-400 transition hover:text-[#F47A20]"
-                >
-                  Portfolio
-                </Link>
-              </li>
-
-              <li>
-                <Link
-                  to="/pricing"
-                  className="text-sm text-slate-400 transition hover:text-[#F47A20]"
-                >
-                  Pricing
-                </Link>
-              </li>
-
-              <li>
-                <Link
-                  to="/contact"
-                  className="text-sm text-slate-400 transition hover:text-[#F47A20]"
-                >
-                  Contact
-                </Link>
-              </li>
             </ul>
-          </div>
+          </motion.div>
 
-          {/* Services */}
-          <div>
+          {/* SERVICES */}
+
+          <motion.div
+            variants={footerReveal}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false, amount: 0.1 }}
+            transition={{ delay: 0.2 }}
+          >
             <h3 className="text-lg font-semibold">
               Services
             </h3>
@@ -186,10 +189,17 @@ const Footer = () => {
               </li>
 
             </ul>
-          </div>
+          </motion.div>
 
           {/* CTA */}
-          <div>
+
+          <motion.div
+            variants={footerReveal}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false, amount: 0.1 }}
+            transition={{ delay: 0.3 }}
+          >
             <h3 className="text-lg font-semibold">
               Let's Work Together
             </h3>
@@ -201,33 +211,34 @@ const Footer = () => {
 
             <Link
               to="/contact"
-              className="mt-6 inline-flex items-center
-              rounded-xl bg-orange-500 px-6 py-3
-              text-sm font-semibold text-white
-              transition duration-300
-              hover:bg-blue-600
-              hover:-translate-y-1
-              hover:shadow-lg"
+              className="mt-6 inline-flex items-center rounded-xl bg-orange-500 px-6 py-3 text-sm font-semibold text-white transition duration-300 hover:-translate-y-1 hover:bg-blue-600 hover:shadow-lg"
             >
               Get a Free Quote
               <span className="ml-2">→</span>
             </Link>
-          </div>
+          </motion.div>
 
         </div>
       </div>
 
-      {/* Bottom Footer */}
+      {/* BOTTOM FOOTER */}
+
       <div className="border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-6 py-6
-        flex flex-col gap-4 text-center
-        md:flex-row md:items-center md:justify-between md:text-left">
+
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.1 }}
+          transition={{ duration: 0.6 }}
+          className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-6 text-center md:flex-row md:items-center md:justify-between md:text-left"
+        >
 
           <p className="text-sm text-slate-500">
             © 2026 IK Tech Digital And Business Solutions. All Rights Reserved.
           </p>
 
           <div className="flex justify-center gap-6">
+
             <Link
               to="/privacy-policy"
               className="text-sm text-slate-500 transition hover:text-[#F47A20]"
@@ -241,9 +252,11 @@ const Footer = () => {
             >
               Terms & Conditions
             </Link>
+
           </div>
 
-        </div>
+        </motion.div>
+
       </div>
 
     </footer>
