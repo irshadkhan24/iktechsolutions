@@ -321,7 +321,7 @@ const Navbar = () => {
                   }`
                 }
               >
-                Portfolio
+                Our Project
               </NavLink>
 
               {/* Pricing */}
