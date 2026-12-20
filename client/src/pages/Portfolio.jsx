@@ -124,7 +124,7 @@ const Portfolio = () => {
           >
             <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-1.5 text-sm font-medium text-orange-400">
               <FiLayers />
-              Our Portfolio
+              Our Projects
             </span>
 
             <h1 className="max-w-4xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
@@ -171,11 +171,11 @@ const Portfolio = () => {
               transition={{ duration: 0.6 }}
             >
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-orange-500 sm:text-sm">
-                Selected Work
+                Featured Projects
               </p>
 
               <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
-                Projects That Make an Impact
+                Our Work & Projects
               </h2>
 
               <p className="mt-2 max-w-xl text-sm leading-6 text-slate-600">

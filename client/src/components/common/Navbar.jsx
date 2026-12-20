@@ -145,7 +145,7 @@ const Navbar = () => {
                 to="/portfolio"
                 className={navLinkClass}
               >
-                Portfolio
+                Projects
               </NavLink>
             </li>
 
@@ -321,7 +321,7 @@ const Navbar = () => {
                   }`
                 }
               >
-                Our Project
+                Projects
               </NavLink>
 
               {/* Pricing */}
