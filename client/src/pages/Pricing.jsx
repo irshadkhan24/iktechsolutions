@@ -21,24 +21,42 @@ const serviceCategories = [
     icon: HiOutlineCodeBracket,
     services: [
       {
-        name: "Modern Website Development",
-        price: "₹15,000+",
+        name: "Basic Website Development",
+        price: "₹4,999+",
         type: "One-time",
         description:
-          "Professional and responsive business websites designed to establish your online presence.",
+          "Affordable and professional websites for small businesses, shops and individuals.",
         features: [
-          "Responsive Website Design",
-          "Up to 5 Pages",
-          "Modern UI Design",
+          "Up to 3 Pages",
+          "Simple & Clean Website Design",
+          "Mobile Responsive Layout",
           "Contact Form Integration",
+          "WhatsApp Integration",
           "Basic SEO Setup",
-          "Mobile-Friendly Layout",
+          "Website Deployment",
+        ],
+      },
+      {
+        name: "Modern Website Development",
+        price: "₹11,999+",
+        type: "One-time",
+        description:
+          "Professional and modern business websites designed to establish a strong online presence.",
+        features: [
+          "Up to 5 Pages",
+          "Premium UI/UX Design",
+          "Fully Responsive Layout",
+          "Smooth Animations & Interactions",
+          "Contact Form & WhatsApp Integration",
+          "Google Maps Integration",
+          "Basic On-Page SEO",
+          "Speed Optimization",
           "Website Deployment",
         ],
       },
       {
         name: "MERN Stack Development",
-        price: "₹30,000+",
+        price: "₹19,999+",
         type: "One-time",
         popular: true,
         description:
@@ -51,11 +69,12 @@ const serviceCategories = [
           "User Authentication",
           "Admin Dashboard",
           "Responsive Design",
+          "Deployment & Setup",
         ],
       },
       {
         name: "Custom Web Applications",
-        price: "₹40,000+",
+        price: "₹24,999+",
         type: "One-time",
         description:
           "Custom-built web applications designed around your business requirements and workflows.",
@@ -66,6 +85,7 @@ const serviceCategories = [
           "API Development",
           "Authentication & Authorization",
           "Admin Panel",
+          "Custom Business Workflows",
           "Deployment & Setup",
         ],
       },
@@ -79,7 +99,7 @@ const serviceCategories = [
     services: [
       {
         name: "Data Analysis",
-        price: "₹8,000+",
+        price: "₹3,999+",
         type: "Project-based",
         description:
           "Organize, clean and analyze business data to identify useful trends and insights.",
@@ -94,24 +114,24 @@ const serviceCategories = [
       },
       {
         name: "MIS & Business Reporting",
-        price: "₹5,000+",
+        price: "₹2,999+",
         type: "Project-based",
         popular: true,
         description:
           "Structured MIS reports that help businesses monitor daily operations and performance.",
         features: [
-          "Daily MIS Reports",
-          "Monthly MIS Reports",
+          "Daily / Monthly MIS Reports",
           "Excel Formulas",
           "VLOOKUP & XLOOKUP",
           "Pivot Tables",
           "Automated Reporting",
           "Data Reconciliation",
+          "Performance Summary",
         ],
       },
       {
         name: "Dashboards & Data Visualization",
-        price: "₹10,000+",
+        price: "₹5,999+",
         type: "Project-based",
         description:
           "Interactive dashboards that present important business information in an easy-to-understand format.",
@@ -134,7 +154,7 @@ const serviceCategories = [
     services: [
       {
         name: "Basic E-Commerce",
-        price: "₹25,000+",
+        price: "₹14,999+",
         type: "One-time",
         description:
           "A professional online store with essential shopping and product browsing features.",
@@ -143,14 +163,14 @@ const serviceCategories = [
           "Product Listing",
           "Product Categories",
           "Shopping Cart",
-          "Contact Integration",
+          "Contact / WhatsApp Integration",
           "Basic Admin Management",
           "Deployment",
         ],
       },
       {
         name: "Advanced E-Commerce",
-        price: "₹40,000+",
+        price: "₹24,999+",
         type: "One-time",
         popular: true,
         description:
@@ -167,7 +187,7 @@ const serviceCategories = [
       },
       {
         name: "Custom E-Commerce",
-        price: "₹60,000+",
+        price: "₹39,999+",
         type: "One-time",
         description:
           "A customized e-commerce solution with advanced functionality based on your business model.",
@@ -191,7 +211,7 @@ const serviceCategories = [
     services: [
       {
         name: "Landing Page UI",
-        price: "₹5,000+",
+        price: "₹2,999+",
         type: "One-time",
         description:
           "A modern landing page design focused on presenting your services and generating enquiries.",
@@ -206,7 +226,7 @@ const serviceCategories = [
       },
       {
         name: "Website UI/UX",
-        price: "₹10,000+",
+        price: "₹5,999+",
         type: "One-time",
         popular: true,
         description:
@@ -222,7 +242,7 @@ const serviceCategories = [
       },
       {
         name: "Web Application UI/UX",
-        price: "₹15,000+",
+        price: "₹9,999+",
         type: "One-time",
         description:
           "Professional application interfaces for dashboards, portals and business management systems.",
@@ -245,13 +265,13 @@ const serviceCategories = [
     services: [
       {
         name: "Basic SEO",
-        price: "₹5,000+",
+        price: "₹2,999+",
         type: "Per month",
         description:
           "Essential SEO improvements to help your website become more search-engine friendly.",
         features: [
           "Website SEO Audit",
-          "Keyword Research",
+          "Basic Keyword Research",
           "On-Page SEO",
           "Meta Title & Description",
           "Image Optimization",
@@ -260,7 +280,7 @@ const serviceCategories = [
       },
       {
         name: "Local SEO",
-        price: "₹7,000+",
+        price: "₹3,999+",
         type: "Per month",
         popular: true,
         description:
@@ -276,7 +296,7 @@ const serviceCategories = [
       },
       {
         name: "SEO + Digital Marketing",
-        price: "₹12,000+",
+        price: "₹7,999+",
         type: "Per month",
         description:
           "A combined digital growth solution covering search optimization and online marketing.",
@@ -321,12 +341,12 @@ const faqs = [
   {
     question: "How much does a website cost?",
     answer:
-      "Website pricing depends on the number of pages, design requirements and functionality. Our website development services start from ₹15,000.",
+      "Our website development services start from ₹4,999 for a basic website. Modern websites and custom web applications are priced according to their features and requirements.",
   },
   {
     question: "How long does it take to complete a project?",
     answer:
-      "The timeline depends on project size and complexity. A basic website may take a few weeks, while larger web applications can require more development time.",
+      "The timeline depends on project size and complexity. A basic website may take 5–7 working days, while larger web applications require additional development time.",
   },
   {
     question: "Do you provide custom pricing?",
@@ -341,12 +361,12 @@ const faqs = [
   {
     question: "Can I request additional features later?",
     answer:
-      "Yes. Additional features and improvements can be planned and implemented according to your project requirements.",
+      "Yes. Additional features and improvements can be planned and implemented according to your business requirements.",
   },
   {
     question: "How can I get a project quotation?",
     answer:
-      "You can contact us through our Contact page and share your project details. We will review your requirements and discuss the next steps.",
+      "You can contact us through our Contact page and share your project details. We will review your requirements and provide a suitable quotation.",
   },
 ];
 
