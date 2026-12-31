@@ -268,7 +268,7 @@ const Hero = () => {
                   to="/portfolio"
                   className="flex w-full justify-center rounded-xl border-2 border-orange-400 px-5 py-4 font-semibold text-slate-800 transition-all duration-300 hover:border-orange-500 hover:bg-orange-500 hover:text-white sm:w-auto sm:px-7"
                 >
-                  View Portfolio
+                  View Project
                 </Link>
               </motion.div>
 

@@ -22,12 +22,12 @@ const serviceCategories = [
     services: [
       {
         name: "Basic Website Development",
-        price: "₹4,999+",
+        price: "₹6,999+",
         type: "One-time",
         description:
           "Affordable and professional websites for small businesses, shops and individuals.",
         features: [
-          "Up to 3 Pages",
+          "Up to 5 Pages",
           "Simple & Clean Website Design",
           "Mobile Responsive Layout",
           "Contact Form Integration",
@@ -43,7 +43,7 @@ const serviceCategories = [
         description:
           "Professional and modern business websites designed to establish a strong online presence.",
         features: [
-          "Up to 5 Pages",
+          "Up to 8 Pages",
           "Premium UI/UX Design",
           "Fully Responsive Layout",
           "Smooth Animations & Interactions",
